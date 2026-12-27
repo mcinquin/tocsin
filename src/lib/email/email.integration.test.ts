@@ -133,7 +133,9 @@ describe("e-mail delivery through Mailpit", () => {
     expect(message.Text).toContain("« Équipe <Sécu> & Ops » (rôle : administrateur)");
     expect(message.Text).toContain(invitation.link);
     expect(message.Text).toMatch(/expire le .+ \(UTC\)/);
-    expect(invitation.link).toMatch(new RegExp(`^${BASE_URL}/invite/[A-Za-z0-9_-]{43}$`));
+    const invitePrefix = `${BASE_URL}/invite/`;
+    expect(invitation.link.startsWith(invitePrefix)).toBe(true);
+    expect(invitation.link.slice(invitePrefix.length)).toMatch(/^[A-Za-z0-9_-]{43}$/);
     expect(message.HTML).toContain(`href="${invitation.link}"`);
     expect(message.HTML).toContain("Équipe &lt;Sécu&gt; &amp; Ops");
     expect(message.HTML).not.toContain("<Sécu>");

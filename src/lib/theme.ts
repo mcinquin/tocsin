@@ -25,6 +25,8 @@ export function nextTheme(theme: Theme): Theme {
 
 /**
  * Inline script run in `<head>` before the first paint, so a dark page never flashes light.
- * It mirrors `parseTheme` + `resolveTheme`: keep the two in step.
+ * It mirrors `parseTheme` + `resolveTheme`: keep the two in step. The storage key is written out
+ * (no interpolation into inline code); theme.test.ts runs the script and fails if it drifts from
+ * `THEME_STORAGE_KEY`.
  */
-export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light"}catch(_){}})()`;
+export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("tocsin-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light"}catch(_){}})()`;
