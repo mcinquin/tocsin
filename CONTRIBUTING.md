@@ -34,7 +34,8 @@ format on save.
 | `npm run test:integration` | LDAP and SMTP against real services (`npm run test:integration:up` first). |
 | `npm run lint:infra` | hadolint (Dockerfile) and actionlint (workflows), through Docker. |
 
-GitHub Actions run all of them, plus CodeQL and the dependency review, on every pull request.
+GitHub Actions run all of them, plus CodeQL (`.github/workflows/codeql.yml`) and the dependency review, on every pull
+request. Keep GitHub's CodeQL "default setup" disabled in the repository settings: it cannot coexist with the workflow.
 
 The `pre-commit` hook formats and lints staged files (lint-staged), `commit-msg` checks the message and `pre-push` runs
 `npm run ci`.
