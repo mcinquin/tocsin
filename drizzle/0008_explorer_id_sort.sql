@@ -1,0 +1,2 @@
+ALTER TABLE "vulnerabilities" ADD COLUMN "id_sort" text GENERATED ALWAYS AS (case when id ~ '^[A-Z]+-[0-9]{4}-[0-9]{1,12}$' then substring(id from '^([A-Z]+-[0-9]{4}-)') || lpad(substring(id from '([0-9]+)$'), 12, '0') else id end) STORED NOT NULL;--> statement-breakpoint
+CREATE INDEX "vulns_id_sort_idx" ON "vulnerabilities" USING btree ("id_sort","id");

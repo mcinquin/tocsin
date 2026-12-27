@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.7.3",
+  "id": "DSA-5800-1",
+  "published": "2024-10-29T00:00:00Z",
+  "modified": "2026-11-20T01:19:10.274666900Z",
+  "upstream": ["CVE-2024-9632", "DEBIAN-CVE-2024-9632"],
+  "related": ["USN-7085-1"],
+  "summary": "xorg-server - security update",
+  "affected": [
+    {
+      "package": {
+        "name": "xorg-server",
+        "ecosystem": "Debian:11",
+        "purl": "pkg:deb/debian/xorg-server?arch=source&distro=bullseye"
+      },
+      "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "2:1.20.11-1+deb11u14" }] }]
+    },
+    {
+      "package": {
+        "name": "xorg-server",
+        "ecosystem": "Debian:12",
+        "purl": "pkg:deb/debian/xorg-server?arch=source&distro=bookworm"
+      },
+      "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "2:21.1.7-3+deb12u8" }] }],
+      "versions": ["2:21.1.7-3", "2:21.1.7-3+deb12u7"]
+    },
+    {
+      "package": {
+        "name": "xwayland",
+        "ecosystem": "Debian:12",
+        "purl": "pkg:deb/debian/xwayland?arch=source&distro=bookworm"
+      },
+      "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "2:22.1.9-1+deb12u1" }] }]
+    }
+  ],
+  "references": [{ "type": "ADVISORY", "url": "https://www.debian.org/security/2024/dsa-5800" }]
+}

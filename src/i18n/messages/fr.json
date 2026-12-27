@@ -1,0 +1,1078 @@
+{
+  "common": {
+    "description": "Agrégateur de vulnérabilités auto-hébergé qui suit les paquets, produits et systèmes d'exploitation que vous utilisez.",
+    "close": "Fermer",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Précédente",
+      "next": "Suivante",
+      "page": "Page {page} / {lastPage}"
+    },
+    "copy": "Copier",
+    "copied": "Copié",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "language": "Langue"
+  },
+  "labels": {
+    "severity": {
+      "critical": "Critique",
+      "high": "Haute",
+      "medium": "Moyenne",
+      "low": "Faible",
+      "none": "Aucune",
+      "unknown": "Non évaluée"
+    },
+    "priority": {
+      "0": "P0 · Rejetée / retirée",
+      "1": "P1 · Agir maintenant",
+      "2": "P2 · Prioritaire",
+      "3": "P3 · À planifier",
+      "4": "P4 · Faible"
+    },
+    "priorityReason": {
+      "kev": "Exploitée activement (catalogue CISA KEV)",
+      "ransomware": "Utilisée par des rançongiciels",
+      "ssvc_active": "Exploitation active signalée (SSVC)",
+      "epss_very_high": "Probabilité d'exploitation très élevée (EPSS ≥ 50 %)",
+      "epss_high": "Probabilité d'exploitation élevée (EPSS ≥ 10 %)",
+      "cvss_critical": "Score CVSS critique (≥ 9)",
+      "cvss_high": "Score CVSS élevé (≥ 7)",
+      "poc": "Preuve de concept publique",
+      "automatable": "Exploitation automatisable (SSVC)",
+      "malware": "Paquet malveillant",
+      "unscored": "Pas encore de score CVSS"
+    },
+    "triageStatus": {
+      "open": "À traiter",
+      "in_progress": "En cours",
+      "fixed": "Corrigée",
+      "accepted": "Risque accepté",
+      "not_applicable": "Non applicable"
+    },
+    "notificationKind": {
+      "new_match": "Nouvelle correspondance",
+      "kev_added": "Ajout au catalogue KEV",
+      "malware": "Paquet malveillant",
+      "priority_raised": "Priorité relevée"
+    },
+    "notificationThreshold": {
+      "all": "Toutes les correspondances",
+      "high": "Sévérité haute ou critique, ou priorité P1 / P2",
+      "priority": "Priorité P1 / P2 uniquement"
+    },
+    "componentKind": {
+      "package": "Paquet",
+      "os": "Système d'exploitation",
+      "product": "Produit"
+    },
+    "teamRole": {
+      "viewer": "Lecteur",
+      "member": "Membre",
+      "admin": "Administrateur",
+      "owner": "Propriétaire"
+    },
+    "globalRole": {
+      "user": "Utilisateur",
+      "admin": "Administrateur"
+    }
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "explorer": "Explorateur",
+    "projects": "Projets",
+    "inbox": "Boîte de réception",
+    "teams": "Équipes",
+    "admin": "Admin",
+    "unread": "non lues",
+    "openMenu": "Ouvrir le menu",
+    "main": "Navigation principale",
+    "notificationSettings": "Préférences de notification",
+    "signOut": "Déconnexion",
+    "account": "Mon compte"
+  },
+  "theme": {
+    "light": "Thème clair",
+    "dark": "Thème sombre",
+    "system": "Thème du système",
+    "switch": "{current} (changer pour : {next})"
+  },
+  "badges": {
+    "kevTitle": "Catalogue CISA des vulnérabilités exploitées",
+    "ransomware": "rançongiciel",
+    "malware": "Malveillant",
+    "distroFixed": "Corrigée par la distribution",
+    "untriaged": "Non triée"
+  },
+  "charts": {
+    "weekOf": "sem. du {day}",
+    "publications": "{count, plural, one {# publication} other {# publications}}",
+    "inKev": "Dans le KEV",
+    "clickToOpen": "cliquer pour ouvrir",
+    "epssScore": "Score : {value}",
+    "epssPercentile": "Percentile : {value}",
+    "stable": "Stable"
+  },
+  "dashboard": {
+    "focus": {
+      "dueToday": "Échéance CISA aujourd'hui",
+      "dueIn": "{count, plural, one {Échéance CISA dans # jour} other {Échéance CISA dans # jours}}",
+      "overdue": "{count, plural, one {Échéance CISA dépassée de # jour} other {Échéance CISA dépassée de # jours}}",
+      "epssRise": "d'EPSS en 7 jours",
+      "noDescription": "Pas de description.",
+      "noProduct": "Produit non renseigné",
+      "title": "À regarder en premier",
+      "tabsLabel": "Sélection à regarder en premier",
+      "empty": "Rien dans cette sélection pour le moment.",
+      "footer": {
+        "mine": "Les vulnérabilités triées (corrigées, acceptées, non applicables) sont exclues.",
+        "all": "Basculez sur « Mes composants » pour ne voir que ce qui vous concerne."
+      },
+      "openInExplorer": "Voir dans l'explorateur →",
+      "tabs": {
+        "p1": {
+          "label": "P1 à traiter",
+          "all": "Priorité P1 publiées ou ajoutées au KEV ces 60 derniers jours (hors paquets malveillants)",
+          "mine": "Priorité P1 encore ouvertes dans vos projets"
+        },
+        "kev": {
+          "label": "Ajouts KEV",
+          "all": "Ajoutées au catalogue CISA KEV ces 30 derniers jours",
+          "mine": "Ajoutées au KEV ces 30 derniers jours, encore ouvertes"
+        },
+        "epss": {
+          "label": "EPSS en hausse",
+          "all": "+5 points d'EPSS ou plus en 7 jours",
+          "mine": "+5 points d'EPSS ou plus en 7 jours, encore ouvertes"
+        },
+        "critical": {
+          "label": "Nouvelles critiques",
+          "all": "Critiques publiées ces 14 derniers jours",
+          "mine": "Critiques publiées ces 14 derniers jours, encore ouvertes"
+        }
+      }
+    },
+    "title": "Tableau de bord",
+    "backfill": "Collecte de l'historique NVD en cours : les vulnérabilités publiées depuis le {date} sont chargées. Les statistiques continuent de grossir jusqu'à la fin.",
+    "backfillStarting": "Collecte de l'historique NVD en cours, en commençant par les 7 derniers jours. Les statistiques continuent de grossir jusqu'à la fin.",
+    "intro": {
+      "mine": "Vulnérabilités qui concernent les composants de vos projets actifs.",
+      "all": "Ensemble du catalogue (entrées rejetées ou retirées exclues)."
+    },
+    "scope": {
+      "label": "Périmètre du tableau de bord",
+      "all": "Toutes les vulnérabilités",
+      "mine": "Mes composants"
+    },
+    "kpi": {
+      "title": "Indicateurs",
+      "last24h": "Publiées en 24 h",
+      "last24hDelta": "vs les 24 h précédentes",
+      "month": "Publiées ce mois-ci",
+      "monthDelta": "vs même période du mois dernier",
+      "urgent": {
+        "mine": "P1 + P2 non traitées",
+        "all": "P1 + P2 ouvertes"
+      },
+      "noMalware": "hors paquets malveillants",
+      "kev": "Ajoutées au KEV (30 j)",
+      "kevOverdue": "{count, plural, one {# en retard} other {# en retard}}",
+      "kevDueSoon": "{count, plural, one {# échéance CISA sous 14 j} other {# échéances CISA sous 14 j}}",
+      "kevTotal": "{count, number} au catalogue"
+    },
+    "trends": "Tendances",
+    "periodLabel": "Période des graphiques",
+    "periods": {
+      "7d": "7 jours",
+      "30d": "30 jours",
+      "90d": "90 jours",
+      "12m": "12 mois"
+    },
+    "publications": {
+      "titleDaily": "Publications par jour et par sévérité",
+      "titleWeekly": "Publications par semaine et par sévérité",
+      "description": "{period} (UTC, entrées rejetées exclues)",
+      "weekOf": "Semaine du",
+      "day": "Jour",
+      "total": "Total"
+    },
+    "showTable": "Voir les données en tableau",
+    "publishedOver": "Publications sur {period}",
+    "clickToList": "cliquer pour ouvrir la liste",
+    "severity": {
+      "title": "Répartition par sévérité",
+      "mine": "Vulnérabilités non traitées de vos composants"
+    },
+    "risk": {
+      "title": "Matrice CVSS × EPSS",
+      "description": "{count, plural, one {# vulnérabilité publiée} other {# vulnérabilités publiées}} sur {period} au plus fort EPSS. Axe vertical logarithmique ; en haut à droite (CVSS ≥ 7, EPSS ≥ 10 %) : à regarder en priorité.",
+      "empty": "Aucune vulnérabilité notée (CVSS et EPSS) sur la période."
+    },
+    "vulnerability": "Vulnérabilité",
+    "yes": "oui",
+    "no": "non",
+    "vendors": {
+      "title": "Éditeurs les plus touchés",
+      "empty": "Aucun éditeur renseigné sur la période."
+    },
+    "cwes": {
+      "title": "Types de faiblesse les plus fréquents",
+      "description": "CWE des publications sur {period}",
+      "descriptionAll": "CWE des publications sur {period} (hors paquets malveillants)",
+      "empty": "Aucune CWE renseignée sur la période."
+    },
+    "exposed": {
+      "title": "Composants les plus exposés",
+      "description": "Vulnérabilités non traitées (dont P1/P2)",
+      "empty": "Aucune vulnérabilité ouverte. Ajoutez des composants dans vos projets pour les suivre.",
+      "urgent": "dont {count} P1/P2"
+    },
+    "untriaged": {
+      "title": "Vulnérabilités non triées",
+      "description": "Les plus urgentes d'abord",
+      "empty": "Rien à trier pour le moment.",
+      "component": "Composant",
+      "firstMatched": "Repérée le"
+    },
+    "todo": {
+      "count": "{count, plural, one {# vulnérabilité à trier dans vos projets} other {# vulnérabilités à trier dans vos projets}}",
+      "detail": "dont {urgent, number} en P1 · P2 et {kev, number} exploitées (KEV)",
+      "none": "Rien à trier dans vos projets.",
+      "open": "Voir la liste"
+    },
+    "priority": "Prio."
+  },
+  "staleSources": {
+    "title": "{count, plural, one {Une source est en retard} other {# sources sont en retard}}",
+    "description": "Dernier succès plus ancien que prévu : {sources}. Les données de ces sources peuvent être incomplètes.",
+    "source": "{label} (seuil {hours} h)",
+    "link": "Voir la synchronisation"
+  },
+  "invitationForm": {
+    "email": "E-mail",
+    "team": "Équipe",
+    "noTeam": "Aucune (espace personnel uniquement)",
+    "role": "Rôle dans l'équipe",
+    "pending": "Création…",
+    "submit": "Créer l'invitation",
+    "link": "Lien d'invitation (valable 7 jours)"
+  },
+  "triage": {
+    "status": "Statut de triage",
+    "note": "Note de triage",
+    "notePlaceholder": "Note (justification, ticket, échéance…)"
+  },
+  "componentForm": {
+    "kind": "Type de composant",
+    "help": {
+      "package": "Dépendance d'un écosystème de langage (npm, PyPI, Maven…) : toutes les vulnérabilités du paquet (GitHub Advisories, OSV).",
+      "os": "Version d'une distribution Linux : toutes les vulnérabilités publiées pour cette version (avis OSV de la distribution).",
+      "product": "Logiciel ou équipement identifié par éditeur/produit (nomenclature CPE) : toutes ses vulnérabilités (NVD, CVE List V5)."
+    },
+    "ecosystem": "Écosystème",
+    "packageName": "Nom du paquet",
+    "distro": "Distribution et version",
+    "distroHelp": "Nommage OSV (ex. « Debian:12 », « Ubuntu:24.04:LTS », « Alpine:v3.22 »).",
+    "vendor": "Éditeur",
+    "product": "Produit",
+    "productHelp": "Choisir une suggestion remplit l'éditeur. Nomenclature CPE (minuscules, « _ » au lieu des espaces).",
+    "notes": "Note",
+    "optional": "(facultative)",
+    "add": "Ajouter le composant"
+  },
+  "explorer": {
+    "filters": {
+      "search": "Recherche",
+      "searchPlaceholder": "CVE-2024-3094, « xz backdoor », -windows…",
+      "searchHelp": "Identifiants (CVE, GHSA…), mots du titre ou de la description. Guillemets pour une expression, « - » pour exclure.",
+      "severity": "Sévérité",
+      "priority": "Priorité",
+      "criteria": "Critères",
+      "mine": "Affecte mes composants",
+      "kev": "Exploitée (KEV)",
+      "malware": "Paquets malveillants",
+      "rejected": "Inclure rejetées / retirées",
+      "source": "Source",
+      "allSources": "Toutes",
+      "ecosystem": "Écosystème",
+      "vendor": "Éditeur",
+      "product": "Produit",
+      "published": "Publiée",
+      "from": "Du",
+      "to": "Au",
+      "epssMin": "EPSS minimum (%)",
+      "sort": "Tri",
+      "sorts": {
+        "published_desc": "Publication (récentes d'abord)",
+        "published_asc": "Publication (anciennes d'abord)",
+        "id_desc": "Identifiant (décroissant)",
+        "id_asc": "Identifiant (croissant)",
+        "severity_desc": "Sévérité (la plus haute d'abord)",
+        "severity_asc": "Sévérité (la plus basse d'abord)",
+        "epss_desc": "EPSS (le plus haut d'abord)",
+        "epss_asc": "EPSS (le plus bas d'abord)",
+        "cvss_desc": "Score CVSS",
+        "priority": "Priorité",
+        "modified_desc": "Dernière modification",
+        "relevance": "Pertinence (recherche)"
+      },
+      "submit": "Filtrer",
+      "reset": "Réinitialiser",
+      "advanced": "Filtres avancés"
+    },
+    "title": "Explorateur",
+    "intro": "Recherchez et filtrez toutes les vulnérabilités agrégées (NVD, CVE List V5, GHSA, OSV, KEV, EPSS).",
+    "exportCsv": "Exporter en CSV",
+    "filtersTitle": "Filtres",
+    "noResults": "Aucun résultat.",
+    "range": "{start}–{end} sur {total} {count, plural, one {résultat} other {résultats}}",
+    "rangeCapped": "{start}–{end} sur plus de {total} {count, plural, one {résultat} other {résultats}}",
+    "publishedOn": "Publiée le {date}",
+    "columns": {
+      "priority": "Prio.",
+      "vulnerability": "Vulnérabilité",
+      "product": "Produit",
+      "severity": "Sévérité",
+      "published": "Publiée"
+    },
+    "untitled": "Sans titre",
+    "maxPages": "Pagination limitée à {count} pages : affinez les filtres pour aller plus loin.",
+    "exportHelp": "L'export (CSV ou JSON) reprend les filtres et le tri courants (au plus {max} lignes).",
+    "export": {
+      "malware": "malveillant",
+      "vulnerability": "vulnérabilité",
+      "yes": "oui",
+      "no": "non"
+    },
+    "product": {
+      "filter": "Voir les vulnérabilités de {product}",
+      "mine": "un de vos composants",
+      "others": "Aussi : {list}"
+    },
+    "quick": {
+      "label": "Filtres rapides",
+      "active": "actif",
+      "mine": "Mes composants",
+      "urgent": "P1 · P2",
+      "kev": "Exploitées (KEV)",
+      "critical": "Critiques",
+      "epss": "EPSS ≥ 10 %",
+      "malware": "Malveillants"
+    },
+    "active": {
+      "label": "Filtres :",
+      "remove": "Retirer ce filtre",
+      "clear": "Tout effacer",
+      "named": "{name} : {value}",
+      "epss": "EPSS ≥ {value} %"
+    }
+  },
+  "errors": {
+    "authRequired": "Authentification requise.",
+    "project": {
+      "duplicate_project": "Un projet portant ce nom existe déjà dans cette équipe.",
+      "duplicate_component": "Ce composant existe déjà dans le projet.",
+      "not_found": "Élément introuvable.",
+      "invalid": "Données invalides."
+    },
+    "validation": {
+      "invalidForm": "Formulaire invalide.",
+      "required": "Champ requis.",
+      "tooLong": "Valeur trop longue.",
+      "noteTooLong": "Note trop longue (1000 caractères max).",
+      "unknownEcosystem": "Écosystème inconnu.",
+      "invalidDistro": "Version de distribution invalide (ex. « Debian:12 »).",
+      "projectNameTooShort": "Le nom doit contenir au moins 2 caractères.",
+      "projectNameTooLong": "Nom trop long (100 caractères max).",
+      "descriptionTooLong": "Description trop longue (500 caractères max).",
+      "confirmRequired": "Cochez la case de confirmation.",
+      "invalidStatus": "Statut invalide.",
+      "triageNoteTooLong": "Note trop longue (2000 caractères max).",
+      "teamNameTooShort": "Le nom doit contenir au moins 2 caractères.",
+      "teamNameTooLong": "Nom trop long (80 caractères max).",
+      "invalidEmail": "Adresse e-mail invalide.",
+      "ldapGroupRequired": "Indiquez un groupe (DN ou cn).",
+      "ldapGroupTooLong": "Groupe trop long.",
+      "teamRequired": "Choisissez une équipe.",
+      "nameTooShort": "Le nom doit contenir au moins 2 caractères.",
+      "nameTooLong": "Nom trop long.",
+      "passwordTooShort": "Le mot de passe doit contenir au moins 12 caractères.",
+      "passwordTooLong": "Mot de passe trop long.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas.",
+      "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
+      "passwordUnchanged": "Le nouveau mot de passe doit être différent de l'actuel."
+    },
+    "team": {
+      "not_found": "Membre introuvable.",
+      "forbidden": "Vous n'avez pas les droits nécessaires pour cette action.",
+      "already_member": "Cet utilisateur fait déjà partie de l'équipe.",
+      "user_not_found": "Aucun compte n'existe pour cette adresse. Créez plutôt une invitation de compte.",
+      "last_owner": "L'équipe doit garder au moins un propriétaire."
+    },
+    "invitation": {
+      "invalid": "Invitation invalide.",
+      "user_exists": "Un compte existe déjà pour cette adresse : ajoutez-le directement comme membre.",
+      "team_not_found": "Équipe introuvable."
+    }
+  },
+  "vuln": {
+    "back": "Explorateur",
+    "rejected": "Rejetée",
+    "withdrawnOn": "Retirée le {date}",
+    "notRated": "Non évalué",
+    "percentile": "percentile {value}",
+    "epssDelta": "{value} en 7 jours",
+    "published": "Publication",
+    "modified": "Dernière modification",
+    "nvdStatus": "Statut NVD",
+    "ssvc": {
+      "exploitation": "Exploitation : {value}",
+      "automatable": "Automatisable : {value}",
+      "technicalImpact": "Impact technique : {value}",
+      "values": {
+        "none": "Aucune",
+        "poc": "Preuve de concept",
+        "active": "Active",
+        "yes": "Oui",
+        "no": "Non",
+        "partial": "Partiel",
+        "total": "Total"
+      }
+    },
+    "cvssVector": "Vecteur CVSS",
+    "description": "Description",
+    "why": "Pourquoi cette priorité ?",
+    "noSignal": "Aucun signal d'urgence particulier.",
+    "kev": {
+      "added": "Ajoutée le",
+      "ransomware": "Utilisée par des rançongiciels"
+    },
+    "ids": {
+      "title": "Identifiants et sources",
+      "aliases": "Alias",
+      "sources": "Sources",
+      "fetchedOn": "récupérée le {date}",
+      "cwes": "Faiblesses (CWE)"
+    },
+    "matches": {
+      "title": "Vos composants concernés",
+      "description": "Correspondances dans les projets de vos équipes, avec le triage de chaque projet.",
+      "empty": "Aucun composant de vos projets ne correspond à cette vulnérabilité.",
+      "archived": "Archivé",
+      "note": "Note : {note}",
+      "history": "Historique du triage ({count})",
+      "change": "{user} : {change}",
+      "deletedUser": "Utilisateur supprimé"
+    },
+    "epss": {
+      "title": "Évolution du score EPSS",
+      "description": "Probabilité d'exploitation dans les 30 jours (FIRST)",
+      "date": "Date",
+      "score": "Score",
+      "percentile": "Percentile"
+    },
+    "showTable": "Voir les données en tableau",
+    "packages": {
+      "title": "Paquets affectés",
+      "ecosystem": "Écosystème",
+      "package": "Paquet",
+      "versions": "Versions affectées",
+      "fixedIn": "Corrigée en"
+    },
+    "source": "Source",
+    "products": {
+      "title": "Produits affectés",
+      "vendor": "Éditeur",
+      "product": "Produit",
+      "versions": "Versions",
+      "status": "Statut",
+      "on": "sur : {platforms}",
+      "affected": "Affecté",
+      "unaffected": "Non affecté",
+      "unknown": "Inconnu",
+      "truncated": "{shown} premières lignes sur {total}."
+    },
+    "metrics": {
+      "title": "Métriques CVSS",
+      "description": "Tous les scores publiés, par fournisseur",
+      "provider": "Fournisseur",
+      "version": "Version",
+      "score": "Score",
+      "vector": "Vecteur",
+      "primary": "principal"
+    },
+    "references": {
+      "title": "Références",
+      "newTab": "(nouvel onglet)"
+    },
+    "ranges": {
+      "and": "et",
+      "allVersions": "toutes versions"
+    },
+    "notFound": {
+      "title": "Vulnérabilité introuvable",
+      "description": "Cet identifiant n'est pas dans le catalogue. Soit il n'existe pas, soit il n'a pas encore été importé : l'historique complet peut prendre plusieurs heures lors de la première installation (voir Admin → Synchronisation).",
+      "search": "Rechercher dans l'explorateur"
+    },
+    "keyFacts": {
+      "title": "À retenir",
+      "exploited": "Exploitée activement",
+      "action": "Action requise : {action}",
+      "affects": "Vos composants",
+      "affectsNone": "Aucun de vos composants n'est concerné.",
+      "components": "{count, plural, one {# composant} other {# composants}}",
+      "fix": "Correctif",
+      "fixNone": "Aucune version corrigée annoncée par les sources.",
+      "distroFixed": "Corrigée par la distribution pour : {components}",
+      "more": "{count, plural, one {et # autre (voir les détails techniques)} other {et # autres (voir les détails techniques)}}",
+      "malware": "Paquet malveillant",
+      "malwareHelp": "À retirer : toute version installée doit être considérée comme compromise."
+    },
+    "details": {
+      "title": "Détails techniques"
+    },
+    "openFull": "Ouvrir la page complète"
+  },
+  "notFound": {
+    "code": "Erreur 404",
+    "title": "Page introuvable",
+    "description": "Cette adresse ne correspond à aucune page de tocsin.",
+    "back": "Retour au tableau de bord"
+  },
+  "project": {
+    "metaTitle": "Projet",
+    "component": {
+      "noMatches": "Aucune vulnérabilité à afficher pour ce composant.",
+      "mostUrgent": "Les {shown} plus urgentes sur {total} : voir la <link>vue agrégée</link>.",
+      "matchCount": "<strong>{value}</strong> {count, plural, one {vulnérabilité} other {vulnérabilités}}",
+      "distroFixedCount": "{count, plural, one {dont {value} corrigée par la distribution} other {dont {value} corrigées par la distribution}}",
+      "matchedOn": "Analysé le {date}",
+      "pending": "Analyse en attente",
+      "vulnerabilities": "Vulnérabilités ({value})",
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "deleting": "Suppression…",
+      "delete": "Supprimer le composant",
+      "actions": "Actions pour {label}",
+      "editTitle": "Modifier le composant",
+      "deleteTitle": "Supprimer ce composant ?",
+      "deleteHelp": "« {label} » et ses correspondances seront supprimés ; le triage du projet est conservé.",
+      "cancel": "Annuler"
+    },
+    "hideDistroFixed": "Masquer les vulnérabilités corrigées par la distribution",
+    "showDistroFixed": "Afficher aussi les vulnérabilités corrigées par la distribution",
+    "back": "Projets",
+    "archived": "Archivé",
+    "yourRole": "Votre rôle : {role}",
+    "mutedTitle": "Vous ne recevez plus de notification pour ce projet",
+    "unmute": "Réactiver mes notifications",
+    "mute": "Mettre en sourdine pour moi",
+    "restore": "Restaurer",
+    "archive": "Archiver",
+    "archivedHelp": "Projet archivé : il n'apparaît plus dans le tableau de bord ni dans les filtres « mes composants ».",
+    "views": "Vues du projet",
+    "componentsTab": "Composants ({count})",
+    "vulnsTab": "Vulnérabilités du projet",
+    "addTitle": "Ajouter un composant",
+    "addDescription": "Les noms sont normalisés selon les règles de l'écosystème ; l'analyse se lance automatiquement.",
+    "noComponents": "Aucun composant pour l'instant.",
+    "vulnsTotal": "{value} {count, plural, one {vulnérabilité} other {vulnérabilités}} sur l'ensemble des composants, les plus urgentes d'abord.",
+    "vulnsTotalOpen": "{value} {count, plural, one {vulnérabilité non traitée} other {vulnérabilités non traitées}} sur l'ensemble des composants, les plus urgentes d'abord.",
+    "hideClosed": "Masquer les triées (corrigées, acceptées, non applicables)",
+    "showClosed": "Inclure les triées",
+    "nothing": "Rien à afficher.",
+    "columns": {
+      "priority": "Prio.",
+      "vulnerability": "Vulnérabilité",
+      "components": "Composants",
+      "triage": "Triage"
+    },
+    "triageAction": "trier",
+    "deleteTitle": "Supprimer le projet",
+    "deleteHelp": "Supprime définitivement le projet, ses composants, leurs correspondances et le triage. Préférez l'archivage pour conserver l'historique.",
+    "deleteConfirm": "Je confirme la suppression de « {name} »",
+    "deleteSubmit": "Supprimer définitivement",
+    "summary": {
+      "title": "Résumé des risques",
+      "p1": "P1 · agir maintenant",
+      "p2": "P2 · prioritaires",
+      "kev": "Exploitées (KEV)",
+      "untriaged": "Non triées",
+      "open": "{count, plural, one {sur # vulnérabilité ouverte} other {sur # vulnérabilités ouvertes}}"
+    },
+    "vulnsTabCount": "Vulnérabilités ({count})",
+    "addClose": "Fermer le formulaire"
+  },
+  "projects": {
+    "muted": "Notifications coupées",
+    "archived": "Archivé",
+    "components": "Composants",
+    "open": "Vulnérabilités à traiter",
+    "openP1": "dont {count} P1",
+    "title": "Projets",
+    "intro": "Chaque projet regroupe les composants (paquets, systèmes d'exploitation, produits) dont vous suivez les vulnérabilités.",
+    "empty": "Aucun projet actif. Créez-en un pour commencer à suivre vos composants.",
+    "archivedList": "Projets archivés ({count})",
+    "new": {
+      "title": "Nouveau projet",
+      "description": "Dans une équipe où vous êtes au moins membre.",
+      "noTeam": "Vous n'êtes membre d'aucune équipe avec un rôle suffisant.",
+      "team": "Équipe",
+      "name": "Nom",
+      "description_": "Description",
+      "optional": "(facultative)",
+      "pending": "Création…",
+      "submit": "Créer le projet"
+    }
+  },
+  "projectActions": {
+    "matching": {
+      "downloading": "Les avis de cette distribution sont en cours de téléchargement ; l'analyse se complétera ensuite.",
+      "started": "L'analyse est lancée.",
+      "deferred": "L'analyse démarrera quand le worker sera disponible."
+    },
+    "componentAdded": "Composant ajouté.",
+    "componentUpdated": "Composant mis à jour.",
+    "componentDeleted": "Composant supprimé.",
+    "triageSaved": "Triage enregistré.",
+    "noChange": "Aucun changement."
+  },
+  "inbox": {
+    "title": "Boîte de réception",
+    "unread": "{count, plural, =0 {Aucune notification non lue.} one {# notification non lue.} other {# notifications non lues.}}",
+    "markAllRead": "Tout marquer comme lu",
+    "markAllReadKind": "Tout marquer comme lu (ce type)",
+    "settings": "Préférences",
+    "filterLabel": "Filtrer par type",
+    "all": "Toutes",
+    "empty": "Aucune notification.",
+    "emptyKind": "Aucune notification de ce type.",
+    "unreadSr": "Non lue",
+    "new": "Nouveau",
+    "markRead": "Marquer comme lue",
+    "markUnread": "Marquer comme non lue"
+  },
+  "notificationSettings": {
+    "title": "Notifications",
+    "intro": "Choisissez ce qui arrive dans votre boîte de réception et par e-mail.",
+    "prefs": {
+      "title": "Préférences",
+      "description": "Les seuils s'appliquent aux nouvelles correspondances de vos projets (non mis en sourdine).",
+      "inApp": "Dans l'application",
+      "notifyFor": "Me notifier pour",
+      "email": "Par e-mail",
+      "noSmtpTitle": "E-mail non configuré sur ce serveur",
+      "noSmtp": "L'administrateur n'a pas défini de serveur SMTP (<code>SMTP_HOST</code>). Vos préférences sont enregistrées mais aucun e-mail ne sera envoyé.",
+      "emailEnabled": "Recevoir des e-mails",
+      "frequency": "Fréquence",
+      "immediate": "Immédiatement",
+      "daily": "Résumé quotidien",
+      "threshold": "Seuil",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer",
+      "invalid": "Préférences invalides.",
+      "saved": "Préférences enregistrées."
+    },
+    "muted": {
+      "title": "Projets en sourdine",
+      "description": "Aucune notification pour ces projets ; ils restent visibles.",
+      "empty": "Aucun. Utilisez « Mettre en sourdine pour moi » depuis la page d'un <link>projet</link>.",
+      "unmute": "Réactiver"
+    }
+  },
+  "teamActions": {
+    "memberAdded": "Membre ajouté.",
+    "roleUpdated": "Rôle mis à jour.",
+    "memberRemoved": "Membre retiré.",
+    "invitationEmailed": "Invitation créée pour {email}. Un e-mail contenant ce lien va lui être envoyé ; vous pouvez aussi le lui transmettre (affiché une seule fois).",
+    "invitationCreated": "Invitation créée pour {email}. Transmettez-lui ce lien (affiché une seule fois).",
+    "invitationNotFound": "Invitation introuvable.",
+    "invitationRevoked": "Invitation révoquée.",
+    "invitationNotPending": "Cette invitation n'est plus en attente."
+  },
+  "teams": {
+    "title": "Équipes",
+    "intro": "Les projets appartiennent à une équipe ; vos droits dépendent de votre rôle dans celle-ci.",
+    "personal": "Personnelle",
+    "members": "{count, plural, one {# membre} other {# membres}}",
+    "new": {
+      "title": "Nouvelle équipe",
+      "description": "Vous en serez propriétaire.",
+      "name": "Nom",
+      "pending": "Création…",
+      "submit": "Créer l'équipe"
+    }
+  },
+  "team": {
+    "metaTitle": "Équipe",
+    "back": "Équipes",
+    "personal": "Personnelle",
+    "yourRole": "Votre rôle : {role}",
+    "members": {
+      "title": "Membres",
+      "description": "Les appartenances « LDAP » sont synchronisées à chaque connexion ; les modifier les rend manuelles.",
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "actions": "Actions",
+      "you": "(vous)",
+      "roleOf": "Rôle de {name}",
+      "apply": "Appliquer",
+      "leave": "Quitter",
+      "remove": "Retirer"
+    },
+    "add": {
+      "title": "Ajouter un utilisateur existant",
+      "description": "Le compte doit déjà exister (local ou LDAP).",
+      "email": "E-mail",
+      "pending": "Ajout…",
+      "submit": "Ajouter"
+    },
+    "invite": {
+      "title": "Inviter une personne sans compte",
+      "description": "Crée un lien d'inscription à usage unique, valable 7 jours.",
+      "pending": "Invitations en attente",
+      "expires": "expire le {date}",
+      "revoke": "Révoquer"
+    }
+  },
+  "adminActions": {
+    "ownRole": "Vous ne pouvez pas modifier votre propre rôle.",
+    "roleFailed": "Impossible de modifier le rôle.",
+    "roleUpdated": "Rôle mis à jour.",
+    "ownBan": "Vous ne pouvez pas vous bannir vous-même.",
+    "banFailed": "Impossible de bannir cet utilisateur.",
+    "banned": "Utilisateur banni.",
+    "unbanFailed": "Impossible de débannir cet utilisateur.",
+    "unbanned": "Utilisateur débanni.",
+    "sessionsFailed": "Impossible de révoquer les sessions.",
+    "sessionsRevoked": "Sessions révoquées.",
+    "mappingExists": "Cette correspondance existe déjà.",
+    "mappingAdded": "Correspondance ajoutée. Elle s'applique à la prochaine connexion de chaque utilisateur.",
+    "mappingNotFound": "Correspondance introuvable.",
+    "mappingDeleted": "Correspondance supprimée.",
+    "ldapTest": {
+      "notConfigured": "LDAP n'est pas configuré (LDAP_URL et LDAP_USER_BASE_DN).",
+      "invalidUsername": "Identifiant invalide.",
+      "failed": "Échec : {error}",
+      "failedUnknown": "Échec : erreur LDAP inconnue.",
+      "outcomes": {
+        "bound": "Connexion et bind de service réussis.",
+        "userNotFound": "Connexion réussie, aucun utilisateur trouvé.",
+        "userAmbiguous": "Connexion réussie, plusieurs utilisateurs correspondent.",
+        "userFound": "Connexion réussie, utilisateur trouvé."
+      }
+    }
+  },
+  "admin": {
+    "nav": {
+      "users": "Utilisateurs",
+      "invitations": "Invitations",
+      "ldap": "LDAP",
+      "sync": "Synchronisation"
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "description": "{count, plural, one {# compte} other {# comptes}}. Bannir un utilisateur révoque aussi ses sessions.",
+      "columns": {
+        "user": "Utilisateur",
+        "globalRole": "Rôle global",
+        "sessions": "Sessions",
+        "actions": "Actions"
+      },
+      "banned": "Banni",
+      "bannedWithReason": "Banni : {reason}",
+      "adminSelf": "Administrateur (vous)",
+      "roleOf": "Rôle global de {name}",
+      "apply": "Appliquer",
+      "revokeSessions": "Révoquer les sessions",
+      "unban": "Débannir",
+      "ban": "Bannir",
+      "reasonPlaceholder": "Motif (optionnel)",
+      "reasonOf": "Motif du bannissement de {name}"
+    },
+    "invitations": {
+      "newTitle": "Nouvelle invitation",
+      "newDescription": "Lien d'inscription à usage unique, valable 7 jours. Seule son empreinte est conservée.",
+      "recentTitle": "Invitations récentes",
+      "empty": "Aucune invitation.",
+      "columns": {
+        "email": "E-mail",
+        "team": "Équipe",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "byExpires": "par {name} · expire le {date}",
+      "status": {
+        "pending": "En attente",
+        "used": "Utilisée",
+        "revoked": "Révoquée",
+        "expired": "Expirée"
+      },
+      "revoke": "Révoquer",
+      "linkNotice": "Le lien n'est affiché qu'à la création. En cas de perte, révoquez l'invitation et créez-en une nouvelle."
+    },
+    "ldap": {
+      "notConfigured": "LDAP non configuré",
+      "notConfiguredHint": "Définissez au minimum LDAP_URL et LDAP_USER_BASE_DN pour activer la connexion LDAP. Les correspondances peuvent être préparées dès maintenant.",
+      "mappingsTitle": "Correspondances groupes → équipes",
+      "mappingsDescription": "Comparaison insensible à la casse sur le DN complet ou le cn du groupe. Un utilisateur sans groupe correspondant ne peut pas se connecter. Les changements s'appliquent à sa prochaine connexion.",
+      "empty": "Aucune correspondance.",
+      "columns": {
+        "group": "Groupe",
+        "team": "Équipe",
+        "role": "Rôle",
+        "actions": "Actions"
+      },
+      "roleFor": "Rôle pour {group}",
+      "apply": "Appliquer",
+      "delete": "Supprimer",
+      "groupLabel": "Groupe LDAP (DN ou cn)",
+      "choose": "Choisir…",
+      "adding": "Ajout…",
+      "add": "Ajouter la correspondance",
+      "testTitle": "Tester la connexion",
+      "server": "Serveur : {url}",
+      "testUsername": "Identifiant à rechercher (optionnel)",
+      "testing": "Test en cours…",
+      "dn": "DN",
+      "email": "E-mail",
+      "groups": "Groupes",
+      "noGroups": "aucun"
+    },
+    "sync": {
+      "sending": "Envoi…",
+      "status": {
+        "idle": "Jamais lancée",
+        "running": "En cours",
+        "ok": "OK",
+        "partial": "Partielle",
+        "error": "Erreur"
+      },
+      "worker": {
+        "title": "Configuration du worker",
+        "declared": "Déclarée par le worker à son dernier démarrage ({date}). Seule la présence des valeurs est connue, jamais leur contenu.",
+        "undeclared": "Le worker n'a pas encore déclaré sa configuration : il n'a pas démarré depuis la mise à jour, ou il ne tourne pas.",
+        "syncDisabled": "Les synchronisations sont désactivées (SYNC_DISABLED).",
+        "columns": {
+          "item": "Élément",
+          "state": "État",
+          "effect": "Effet"
+        },
+        "states": {
+          "ok": "Configurée",
+          "missing": "Absente",
+          "rejected": "Refusée ?",
+          "unknown": "Inconnu"
+        },
+        "rejectedHint": "Dernière erreur HTTP 401/403 : vérifiez la valeur.",
+        "items": {
+          "nvd": {
+            "name": "Clé d'API NVD",
+            "present": "Environ 50 requêtes / 30 s.",
+            "missing": "Sans clé : 5 requêtes / 30 s, l'historique NVD est environ 10 fois plus lent."
+          },
+          "github": {
+            "name": "Jeton GitHub",
+            "present": "GitHub Advisories : 5 000 requêtes / heure.",
+            "missing": "Sans jeton : 60 requêtes / heure, l'historique GitHub Advisories est très lent."
+          },
+          "smtp": {
+            "name": "Serveur SMTP",
+            "present": "Notifications et alertes par e-mail actives.",
+            "missing": "E-mails désactivés : notifications dans l'application uniquement."
+          }
+        }
+      },
+      "sources": {
+        "title": "Sources",
+        "description": "État de la dernière exécution de chaque source. « Relancer » ajoute la tâche à la file du worker.",
+        "columns": {
+          "source": "Source",
+          "status": "Statut",
+          "lastSuccess": "Dernier succès",
+          "lastRun": "Dernière exécution",
+          "rerun": "Relancer"
+        },
+        "stale": "En retard",
+        "staleTitle": "Dernier succès il y a plus de {hours} h",
+        "lastSuccessShort": "Dernier succès : {date}",
+        "items": "{count, plural, one {# élément} other {# éléments}}"
+      },
+      "jobs": {
+        "incremental": "Incrémental",
+        "backfill": "Historique",
+        "sync": "Synchroniser",
+        "refresh": "Rafraîchir"
+      },
+      "backfill": {
+        "done": "Terminé",
+        "running": "En cours",
+        "pending": "Non commencé"
+      },
+      "history": {
+        "title": "Premier chargement",
+        "description": "{years, plural, =0 {Chaque source charge d'abord les 7 derniers jours, puis 30 jours, 90 jours, un an, puis année par année jusqu'en 1999 (SYNC_HISTORY_YEARS=0 : tout l'historique).} one {Chaque source charge d'abord les 7 derniers jours, puis 30 jours, 90 jours, puis un an (SYNC_HISTORY_YEARS=#).} other {Chaque source charge d'abord les 7 derniers jours, puis 30 jours, 90 jours, un an, puis année par année jusqu'à # ans (SYNC_HISTORY_YEARS).}}",
+        "coveredSince": "Publiées depuis le {date} chargées · objectif : {limit}",
+        "firstTier": "Les 7 derniers jours d'abord · objectif : {limit}",
+        "complete": "Terminé, depuis le {limit}",
+        "ghsaType": "{type} en cours",
+        "ghsaTypes": {
+          "reviewed": "avis revus",
+          "malware": "paquets malveillants",
+          "unreviewed": "avis non revus"
+        },
+        "cve5Recent": "Deltas quotidiens des {days} derniers jours",
+        "cve5Archive": "Archive complète du {date} : {processed} fichiers lus",
+        "cve5ArchivePending": "Archive complète",
+        "stepDone": "Fait",
+        "stepCurrent": "En cours",
+        "stepPending": "À faire"
+      },
+      "osv": {
+        "title": "OSV par distribution",
+        "description": "Dossiers suivis (selon les composants déclarés)",
+        "empty": "Aucun dossier synchronisé : déclarez un système d'exploitation dans un projet."
+      },
+      "maintenance": {
+        "title": "Maintenance",
+        "run": "Lancer",
+        "dictionaries": {
+          "label": "Reconstruire les dictionnaires",
+          "description": "Autocomplétion des paquets et produits."
+        },
+        "purge": {
+          "label": "Purger les données anciennes",
+          "description": "Historique des synchronisations, EPSS, notifications lues, e-mails envoyés, journal d'audit (chaque nuit)."
+        }
+      },
+      "actions": {
+        "unknownJob": "Tâche inconnue.",
+        "unreachable": "Le worker n'est pas joignable (jamais démarré ?). Réessayez une fois le worker lancé.",
+        "queued": "Tâche ajoutée à la file."
+      }
+    },
+    "title": "Administration"
+  },
+  "login": {
+    "title": "Connexion",
+    "description": "Les comptes sont créés sur invitation d'un administrateur.",
+    "username": "Identifiant",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "pending": "Connexion…",
+    "submit": "Se connecter",
+    "success": "Connexion réussie, redirection…",
+    "tabs": {
+      "ldap": "Annuaire (LDAP)",
+      "local": "Compte local"
+    },
+    "errors": {
+      "missingFields": "Renseignez l'identifiant et le mot de passe.",
+      "tooManyAttempts": "Trop de tentatives. Réessayez dans une minute.",
+      "suspended": "Ce compte est suspendu. Contactez un administrateur.",
+      "ldapUnavailable": "Annuaire LDAP indisponible. Réessayez plus tard.",
+      "ldapInvalid": "Identifiants invalides ou accès non autorisé.",
+      "localInvalid": "E-mail ou mot de passe incorrect.",
+      "failed": "La connexion a échoué. Réessayez.",
+      "unreachable": "Serveur injoignable. Vérifiez votre connexion."
+    }
+  },
+  "invite": {
+    "metaTitle": "Invitation",
+    "invalidTitle": "Invitation invalide",
+    "invalidDescription": "Ce lien est invalide, a expiré ou a déjà été utilisé. Demandez une nouvelle invitation à un administrateur.",
+    "goToLogin": "Aller à la connexion",
+    "title": "Créer votre compte",
+    "joinTeam": "Vous rejoindrez l'équipe « {team} » en tant que {role}.",
+    "personalSpace": "Vous disposerez d'un espace personnel pour suivre vos projets.",
+    "validUntil": "Lien valable jusqu'au {date}.",
+    "form": {
+      "email": "E-mail",
+      "name": "Nom affiché",
+      "password": "Mot de passe",
+      "passwordHelp": "12 caractères minimum. Une phrase de passe est recommandée.",
+      "confirm": "Confirmation",
+      "pending": "Création…",
+      "submit": "Créer mon compte"
+    },
+    "errors": {
+      "userExists": "Un compte existe déjà pour cette adresse. Connectez-vous.",
+      "invalid": "Cette invitation est invalide, expirée ou déjà utilisée.",
+      "failed": "La création du compte a échoué. Réessayez."
+    }
+  },
+  "account": {
+    "password": {
+      "title": "Mot de passe",
+      "description": "Changer le mot de passe ferme vos autres sessions.",
+      "ldap": "Votre compte est géré par l'annuaire LDAP : changez votre mot de passe auprès de celui-ci.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmation",
+      "pending": "Modification…",
+      "submit": "Changer le mot de passe"
+    },
+    "sessions": {
+      "title": "Sessions actives",
+      "description": "Fermez les sessions que vous ne reconnaissez pas.",
+      "browser": "Navigateur",
+      "unknownDevice": "Appareil inconnu",
+      "current": "Cette session",
+      "unknownIp": "IP inconnue",
+      "details": "{ip} · ouverte le {opened} · expire le {expires}",
+      "close": "Fermer",
+      "closeOthers": "Fermer toutes les autres sessions"
+    },
+    "language": {
+      "title": "Langue",
+      "description": "Langue de l'interface et des e-mails. Votre choix est enregistré dans votre compte."
+    },
+    "actions": {
+      "passwordFailed": "Mot de passe actuel incorrect, ou ce compte n'a pas de mot de passe local.",
+      "passwordChanged": "Mot de passe modifié. Vos autres sessions ont été fermées.",
+      "currentSession": "Utilisez « Déconnexion » pour fermer la session courante.",
+      "sessionNotFound": "Session introuvable.",
+      "sessionClosed": "Session fermée.",
+      "othersClosed": "Autres sessions fermées."
+    }
+  },
+  "emails": {
+    "notifications": {
+      "meta": "P{priority} · sévérité : {severity}",
+      "dailySubject": "[tocsin] Récapitulatif quotidien : {count, plural, one {# notification} other {# notifications}}",
+      "oneSubject": "[tocsin] {kind} : {id}",
+      "oneSubjectWithComponent": "[tocsin] {kind} : {id} ({component})",
+      "manySubject": "[tocsin] {count} nouvelles notifications",
+      "dailyIntro": "Voici les notifications des dernières 24 heures concernant vos projets.",
+      "immediateIntro": "{count, plural, one {Une nouvelle vulnérabilité concerne vos projets.} other {De nouvelles vulnérabilités concernent vos projets.}}",
+      "footer": "Vous recevez cet e-mail car les notifications par e-mail sont activées dans vos préférences tocsin.",
+      "inboxText": "Boîte de réception : {url}",
+      "openInbox": "Ouvrir la boîte de réception"
+    },
+    "invitation": {
+      "invitedBy": "{inviter} vous invite",
+      "invited": "Vous êtes invité(e)",
+      "team": ", dans l'équipe « {team} »",
+      "teamWithRole": ", dans l'équipe « {team} » (rôle : {role})",
+      "intro": "{who} à créer un compte sur tocsin{where}.",
+      "subject": "[tocsin] Invitation à créer votre compte",
+      "validity": "Ce lien est personnel, à usage unique, et expire le {date} (UTC).",
+      "ignore": "Si vous n'attendiez pas cette invitation, ignorez simplement cet e-mail.",
+      "openLink": "Pour créer votre compte, ouvrez ce lien :",
+      "button": "Créer mon compte"
+    },
+    "staleSources": {
+      "line": "{source} : dernier succès le {date} (seuil {hours} h)",
+      "oneSubject": "[tocsin] Source en retard : {source}",
+      "manySubject": "[tocsin] {count} sources en retard",
+      "intro": "La synchronisation des sources suivantes n'a pas réussi depuis plus longtemps que prévu :",
+      "outro": "Consultez les journaux du worker et la page Synchronisation.",
+      "open": "Ouvrir la page Synchronisation",
+      "footer": "Vous recevez cet e-mail car vous êtes administrateur de tocsin."
+    }
+  },
+  "names": {
+    "bootstrapAdmin": "Administrateur",
+    "personalTeam": "Espace de {name}"
+  }
+}

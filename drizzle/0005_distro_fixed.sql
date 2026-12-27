@@ -1,0 +1,1 @@
+ALTER TABLE "component_matches" ADD COLUMN "distro_fixed" boolean DEFAULT false NOT NULL;

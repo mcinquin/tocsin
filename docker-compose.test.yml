@@ -1,0 +1,69 @@
+# Integration-test services (real OpenLDAP + Mailpit). Not for production.
+#   npm run test:integration:up     # generates TLS fixtures, starts the stack, waits for health
+#   npm run test:integration        # runs **/*.integration.test.ts
+#   npm run test:integration:down   # removes containers and volumes
+# The project name is pinned so it never collides with the main `tocsin` stack; ports are bound to
+# 127.0.0.1 on non-default numbers (override with the IT_* variables if they are taken).
+name: tocsin-it
+
+services:
+  openldap:
+    image: osixia/openldap:2.6.15
+    environment:
+      OPENLDAP_BOOTSTRAP_SUFFIX: dc=example,dc=org
+      OPENLDAP_BOOTSTRAP_ORGANIZATION: Example Org
+      # Test-only credentials: admin-secret / readonly-secret.
+      OPENLDAP_BOOTSTRAP_CONFIG_ROOT_PASSWORD_HASHED: "{SSHA}om7CjWulOGM1JzRKndHkwxnyPC8jQtcl"
+      OPENLDAP_BOOTSTRAP_DATA_ROOT_PASSWORD_HASHED: "{SSHA}om7CjWulOGM1JzRKndHkwxnyPC8jQtcl"
+      OPENLDAP_BOOTSTRAP_DATA_TREE: "true"
+      OPENLDAP_BOOTSTRAP_DATA_READONLY: "true"
+      OPENLDAP_BOOTSTRAP_DATA_READONLY_DN: cn=readonly,dc=example,dc=org
+      OPENLDAP_BOOTSTRAP_DATA_READONLY_PASSWORD_HASHED: "{SSHA}Fl2RH4xIbaPQty3Y7NgQCR+wTEwcVY4L"
+      OPENLDAP_BOOTSTRAP_MEMBEROF: "true"
+      OPENLDAP_BOOTSTRAP_PPOLICY: "true"
+      # No automatic lockout (tests send wrong passwords repeatedly); admin locks still apply.
+      OPENLDAP_BOOTSTRAP_PPOLICY_DEFAULT_MAX_FAILURE: "0"
+      OPENLDAP_BOOTSTRAP_TLS: "true"
+      OPENLDAP_BOOTSTRAP_TLS_VERIFY_CLIENT: never
+      OPENLDAP_BOOTSTRAP_TLS_PROTOCOL_MIN: "3.3"
+    volumes:
+      - ./test/integration/ldap/95-tocsin.ldif:/container/services/openldap-bootstrap/assets/ldif/data/custom/95-tocsin.ldif:ro
+      - ./test/integration/tls/out/server.pem:/container/services/openldap/assets/certs/tls.crt:ro
+      - ./test/integration/tls/out/server.key:/container/services/openldap/assets/certs/tls.key:ro
+      - ./test/integration/tls/out/ca.pem:/container/services/openldap/assets/certs/ca.crt:ro
+    ports:
+      - "127.0.0.1:${IT_LDAP_PORT:-13389}:3890"
+      - "127.0.0.1:${IT_LDAPS_PORT:-16636}:6360"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "ldapwhoami",
+          "-x",
+          "-H",
+          "ldap://127.0.0.1:3890",
+          "-D",
+          "cn=readonly,dc=example,dc=org",
+          "-w",
+          "readonly-secret",
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+      # Lets tests make the SMTP server answer with errors (PUT /api/v1/chaos).
+      MP_ENABLE_CHAOS: "true"
+    ports:
+      - "127.0.0.1:${IT_SMTP_PORT:-11025}:1025"
+      - "127.0.0.1:${IT_MAILPIT_HTTP_PORT:-18025}:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

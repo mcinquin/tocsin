@@ -1,0 +1,15 @@
+# Normalize line endings to LF in the repository and the working tree.
+* text=auto eol=lf
+
+# Binary files: no diff, no normalization.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# Generated: collapsed in diffs.
+package-lock.json linguist-generated=true -diff
+drizzle/meta/*.json linguist-generated=true

@@ -1,0 +1,14 @@
+# Generated
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+e2e/.tmp/
+drizzle/
+package-lock.json
+CHANGELOG.md
+next-env.d.ts
+
+# Markdown is owned by markdownlint (npm run lint:md)
+*.md

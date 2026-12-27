@@ -1,0 +1,62 @@
+# tocsin — production-like stack. Put a TLS reverse proxy in front of `web`.
+name: tocsin
+
+x-app: &app
+  image: ghcr.io/mcinquin/tocsin:latest
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://tocsin:${POSTGRES_PASSWORD:-tocsin}@db:5432/tocsin
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tocsin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tocsin}
+      POSTGRES_DB: tocsin
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tocsin -d tocsin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    command: ["node", "dist/migrate.mjs"]
+    environment:
+      DATABASE_URL: postgres://tocsin:${POSTGRES_PASSWORD:-tocsin}@db:5432/tocsin
+      TOCSIN_ROLE: migrate
+    restart: "no"
+
+  web:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  worker:
+    <<: *app
+    command: ["node", "dist/worker.mjs"]
+    environment:
+      DATABASE_URL: postgres://tocsin:${POSTGRES_PASSWORD:-tocsin}@db:5432/tocsin
+      TOCSIN_ROLE: worker
+    # CVE List V5 baseline and large OSV dumps need ~2 GB of scratch space.
+    volumes:
+      - worker-tmp:/tmp
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  worker-tmp:

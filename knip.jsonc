@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Entry points that no framework plugin declares.
+  "entry": [
+    "scripts/*.{ts,mjs}", // run by npm scripts, the Dockerfile or `spawn` (scripts/ci.mjs)
+    "e2e/*.setup.ts", // Playwright "setup" project (regex testMatch)
+    "e2e/start-stack.ts", // Playwright webServer
+    "e2e/publish-vuln.ts", // spawned by e2e/projects.spec.ts
+    "src/lib/test/server-only-stub.ts", // Vitest alias for `server-only`
+  ],
+  "project": ["src/**/*.{ts,tsx,css}", "scripts/**/*.{ts,mjs}", "e2e/**/*.ts", "test/**/*.ts"],
+  "ignoreExportsUsedInFile": true,
+  // Listed in release.config.cjs, but also bundled by semantic-release, so knip deems it redundant.
+  "ignoreDependencies": ["@semantic-release/github"],
+  // shadcn/ui components keep their whole API, used or not.
+  "ignoreIssues": { "src/components/ui/**": ["exports"] },
+}

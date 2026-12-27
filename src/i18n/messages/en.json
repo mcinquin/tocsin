@@ -1,0 +1,1078 @@
+{
+  "common": {
+    "description": "Self-hosted vulnerability aggregator that tracks the packages, products and operating systems you use.",
+    "close": "Close",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} / {lastPage}"
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "save": "Save",
+    "saving": "Saving…",
+    "language": "Language"
+  },
+  "labels": {
+    "severity": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "none": "None",
+      "unknown": "Not rated"
+    },
+    "priority": {
+      "0": "P0 · Rejected / withdrawn",
+      "1": "P1 · Act now",
+      "2": "P2 · High priority",
+      "3": "P3 · Plan",
+      "4": "P4 · Low"
+    },
+    "priorityReason": {
+      "kev": "Actively exploited (CISA KEV catalog)",
+      "ransomware": "Used by ransomware",
+      "ssvc_active": "Active exploitation reported (SSVC)",
+      "epss_very_high": "Very high exploitation probability (EPSS ≥ 50%)",
+      "epss_high": "High exploitation probability (EPSS ≥ 10%)",
+      "cvss_critical": "Critical CVSS score (≥ 9)",
+      "cvss_high": "High CVSS score (≥ 7)",
+      "poc": "Public proof of concept",
+      "automatable": "Automatable exploitation (SSVC)",
+      "malware": "Malicious package",
+      "unscored": "No CVSS score yet"
+    },
+    "triageStatus": {
+      "open": "To do",
+      "in_progress": "In progress",
+      "fixed": "Fixed",
+      "accepted": "Risk accepted",
+      "not_applicable": "Not applicable"
+    },
+    "notificationKind": {
+      "new_match": "New match",
+      "kev_added": "Added to the KEV catalog",
+      "malware": "Malicious package",
+      "priority_raised": "Priority raised"
+    },
+    "notificationThreshold": {
+      "all": "All matches",
+      "high": "High or critical severity, or priority P1 / P2",
+      "priority": "Priority P1 / P2 only"
+    },
+    "componentKind": {
+      "package": "Package",
+      "os": "Operating system",
+      "product": "Product"
+    },
+    "teamRole": {
+      "viewer": "Viewer",
+      "member": "Member",
+      "admin": "Administrator",
+      "owner": "Owner"
+    },
+    "globalRole": {
+      "user": "User",
+      "admin": "Administrator"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "explorer": "Explorer",
+    "projects": "Projects",
+    "inbox": "Inbox",
+    "teams": "Teams",
+    "admin": "Admin",
+    "unread": "unread",
+    "openMenu": "Open the menu",
+    "main": "Main navigation",
+    "notificationSettings": "Notification settings",
+    "signOut": "Sign out",
+    "account": "My account"
+  },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "system": "System theme",
+    "switch": "{current} (switch to: {next})"
+  },
+  "badges": {
+    "kevTitle": "CISA catalog of known exploited vulnerabilities",
+    "ransomware": "ransomware",
+    "malware": "Malicious",
+    "distroFixed": "Fixed by the distribution",
+    "untriaged": "Not triaged"
+  },
+  "charts": {
+    "weekOf": "week of {day}",
+    "publications": "{count, plural, one {# publication} other {# publications}}",
+    "inKev": "In KEV",
+    "clickToOpen": "click to open",
+    "epssScore": "Score: {value}",
+    "epssPercentile": "Percentile: {value}",
+    "stable": "Stable"
+  },
+  "dashboard": {
+    "focus": {
+      "dueToday": "CISA due date today",
+      "dueIn": "{count, plural, one {CISA due date in # day} other {CISA due date in # days}}",
+      "overdue": "{count, plural, one {CISA due date passed by # day} other {CISA due date passed by # days}}",
+      "epssRise": "EPSS in 7 days",
+      "noDescription": "No description.",
+      "noProduct": "Product not specified",
+      "title": "Look at first",
+      "tabsLabel": "Look-at-first selection",
+      "empty": "Nothing in this selection for now.",
+      "footer": {
+        "mine": "Triaged vulnerabilities (fixed, accepted, not applicable) are excluded.",
+        "all": "Switch to “My components” to see only what concerns you."
+      },
+      "openInExplorer": "Open in the explorer →",
+      "tabs": {
+        "p1": {
+          "label": "P1 to handle",
+          "all": "Priority P1 published or added to KEV in the last 60 days (malicious packages excluded)",
+          "mine": "Priority P1 still open in your projects"
+        },
+        "kev": {
+          "label": "KEV additions",
+          "all": "Added to the CISA KEV catalog in the last 30 days",
+          "mine": "Added to KEV in the last 30 days, still open"
+        },
+        "epss": {
+          "label": "Rising EPSS",
+          "all": "+5 EPSS points or more in 7 days",
+          "mine": "+5 EPSS points or more in 7 days, still open"
+        },
+        "critical": {
+          "label": "New critical",
+          "all": "Critical published in the last 14 days",
+          "mine": "Critical published in the last 14 days, still open"
+        }
+      }
+    },
+    "title": "Dashboard",
+    "backfill": "NVD history collection in progress: vulnerabilities published since {date} are loaded. Statistics keep growing until it ends.",
+    "backfillStarting": "NVD history collection in progress, starting with the last 7 days. Statistics keep growing until it ends.",
+    "intro": {
+      "mine": "Vulnerabilities affecting the components of your active projects.",
+      "all": "Whole catalog (rejected or withdrawn entries excluded)."
+    },
+    "scope": {
+      "label": "Dashboard scope",
+      "all": "All vulnerabilities",
+      "mine": "My components"
+    },
+    "kpi": {
+      "title": "Indicators",
+      "last24h": "Published in 24 h",
+      "last24hDelta": "vs the previous 24 h",
+      "month": "Published this month",
+      "monthDelta": "vs same period last month",
+      "urgent": {
+        "mine": "P1 + P2 not handled",
+        "all": "Open P1 + P2"
+      },
+      "noMalware": "malicious packages excluded",
+      "kev": "Added to KEV (30 days)",
+      "kevOverdue": "{count, plural, one {# overdue} other {# overdue}}",
+      "kevDueSoon": "{count, plural, one {# CISA due date within 14 days} other {# CISA due dates within 14 days}}",
+      "kevTotal": "{count, number} in the catalog"
+    },
+    "trends": "Trends",
+    "periodLabel": "Chart period",
+    "periods": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "12m": "12 months"
+    },
+    "publications": {
+      "titleDaily": "Publications per day and severity",
+      "titleWeekly": "Publications per week and severity",
+      "description": "{period} (UTC, rejected entries excluded)",
+      "weekOf": "Week of",
+      "day": "Day",
+      "total": "Total"
+    },
+    "showTable": "Show the data as a table",
+    "publishedOver": "Published over {period}",
+    "clickToList": "click to open the list",
+    "severity": {
+      "title": "Breakdown by severity",
+      "mine": "Unhandled vulnerabilities of your components"
+    },
+    "risk": {
+      "title": "CVSS × EPSS matrix",
+      "description": "{count, plural, one {# vulnerability} other {# vulnerabilities}} published over {period} with the highest EPSS. Logarithmic vertical axis; top right (CVSS ≥ 7, EPSS ≥ 10%): look at these first.",
+      "empty": "No scored vulnerability (CVSS and EPSS) over the period."
+    },
+    "vulnerability": "Vulnerability",
+    "yes": "yes",
+    "no": "no",
+    "vendors": {
+      "title": "Most affected vendors",
+      "empty": "No vendor specified over the period."
+    },
+    "cwes": {
+      "title": "Most frequent weakness types",
+      "description": "CWE of the publications over {period}",
+      "descriptionAll": "CWE of the publications over {period} (malicious packages excluded)",
+      "empty": "No CWE specified over the period."
+    },
+    "exposed": {
+      "title": "Most exposed components",
+      "description": "Unhandled vulnerabilities (including P1/P2)",
+      "empty": "No open vulnerability. Add components to your projects to track them.",
+      "urgent": "including {count} P1/P2"
+    },
+    "untriaged": {
+      "title": "Untriaged vulnerabilities",
+      "description": "Most urgent first",
+      "empty": "Nothing to triage for now.",
+      "component": "Component",
+      "firstMatched": "Found on"
+    },
+    "todo": {
+      "count": "{count, plural, one {# vulnerability to triage in your projects} other {# vulnerabilities to triage in your projects}}",
+      "detail": "including {urgent, number} P1 · P2 and {kev, number} exploited (KEV)",
+      "none": "Nothing to triage in your projects.",
+      "open": "See the list"
+    },
+    "priority": "Prio."
+  },
+  "staleSources": {
+    "title": "{count, plural, one {A source is late} other {# sources are late}}",
+    "description": "Last success older than expected: {sources}. Data from these sources may be incomplete.",
+    "source": "{label} (threshold {hours} h)",
+    "link": "View synchronization"
+  },
+  "invitationForm": {
+    "email": "E-mail",
+    "team": "Team",
+    "noTeam": "None (personal space only)",
+    "role": "Role in the team",
+    "pending": "Creating…",
+    "submit": "Create the invitation",
+    "link": "Invitation link (valid for 7 days)"
+  },
+  "triage": {
+    "status": "Triage status",
+    "note": "Triage note",
+    "notePlaceholder": "Note (rationale, ticket, deadline…)"
+  },
+  "componentForm": {
+    "kind": "Component type",
+    "help": {
+      "package": "Dependency from a language ecosystem (npm, PyPI, Maven…): every vulnerability of the package (GitHub Advisories, OSV).",
+      "os": "Release of a Linux distribution: every vulnerability published for that release (OSV advisories of the distribution).",
+      "product": "Software or device identified by vendor/product (CPE naming): all its vulnerabilities (NVD, CVE List V5)."
+    },
+    "ecosystem": "Ecosystem",
+    "packageName": "Package name",
+    "distro": "Distribution and release",
+    "distroHelp": "OSV naming (e.g. “Debian:12”, “Ubuntu:24.04:LTS”, “Alpine:v3.22”).",
+    "vendor": "Vendor",
+    "product": "Product",
+    "productHelp": "Picking a suggestion fills in the vendor. CPE naming (lowercase, “_” instead of spaces).",
+    "notes": "Note",
+    "optional": "(optional)",
+    "add": "Add the component"
+  },
+  "explorer": {
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "CVE-2024-3094, \"xz backdoor\", -windows…",
+      "searchHelp": "Identifiers (CVE, GHSA…), words of the title or description. Quotes for a phrase, “-” to exclude.",
+      "severity": "Severity",
+      "priority": "Priority",
+      "criteria": "Criteria",
+      "mine": "Affects my components",
+      "kev": "Exploited (KEV)",
+      "malware": "Malicious packages",
+      "rejected": "Include rejected / withdrawn",
+      "source": "Source",
+      "allSources": "All",
+      "ecosystem": "Ecosystem",
+      "vendor": "Vendor",
+      "product": "Product",
+      "published": "Published",
+      "from": "From",
+      "to": "To",
+      "epssMin": "Minimum EPSS (%)",
+      "sort": "Sort",
+      "sorts": {
+        "published_desc": "Publication (newest first)",
+        "published_asc": "Publication (oldest first)",
+        "id_desc": "Identifier (descending)",
+        "id_asc": "Identifier (ascending)",
+        "severity_desc": "Severity (highest first)",
+        "severity_asc": "Severity (lowest first)",
+        "epss_desc": "EPSS (highest first)",
+        "epss_asc": "EPSS (lowest first)",
+        "cvss_desc": "CVSS score",
+        "priority": "Priority",
+        "modified_desc": "Last modified",
+        "relevance": "Relevance (search)"
+      },
+      "submit": "Filter",
+      "reset": "Reset",
+      "advanced": "Advanced filters"
+    },
+    "title": "Explorer",
+    "intro": "Search and filter every aggregated vulnerability (NVD, CVE List V5, GHSA, OSV, KEV, EPSS).",
+    "exportCsv": "Export as CSV",
+    "filtersTitle": "Filters",
+    "noResults": "No results.",
+    "range": "{start}–{end} of {total} {count, plural, one {result} other {results}}",
+    "rangeCapped": "{start}–{end} of more than {total} {count, plural, one {result} other {results}}",
+    "publishedOn": "Published {date}",
+    "columns": {
+      "priority": "Prio.",
+      "vulnerability": "Vulnerability",
+      "product": "Product",
+      "severity": "Severity",
+      "published": "Published"
+    },
+    "untitled": "Untitled",
+    "maxPages": "Pagination limited to {count} pages: refine the filters to go further.",
+    "exportHelp": "The export (CSV or JSON) uses the current filters and sort (at most {max} rows).",
+    "export": {
+      "malware": "malicious",
+      "vulnerability": "vulnerability",
+      "yes": "yes",
+      "no": "no"
+    },
+    "product": {
+      "filter": "Show the vulnerabilities of {product}",
+      "mine": "one of your components",
+      "others": "Also: {list}"
+    },
+    "quick": {
+      "label": "Quick filters",
+      "active": "active",
+      "mine": "My components",
+      "urgent": "P1 · P2",
+      "kev": "Exploited (KEV)",
+      "critical": "Critical",
+      "epss": "EPSS ≥ 10%",
+      "malware": "Malicious"
+    },
+    "active": {
+      "label": "Filters:",
+      "remove": "Remove this filter",
+      "clear": "Clear all",
+      "named": "{name}: {value}",
+      "epss": "EPSS ≥ {value}%"
+    }
+  },
+  "errors": {
+    "authRequired": "Authentication required.",
+    "project": {
+      "duplicate_project": "A project with this name already exists in this team.",
+      "duplicate_component": "This component already exists in the project.",
+      "not_found": "Item not found.",
+      "invalid": "Invalid data."
+    },
+    "validation": {
+      "invalidForm": "Invalid form.",
+      "required": "Required field.",
+      "tooLong": "Value too long.",
+      "noteTooLong": "Note too long (1000 characters max).",
+      "unknownEcosystem": "Unknown ecosystem.",
+      "invalidDistro": "Invalid distribution release (e.g. “Debian:12”).",
+      "projectNameTooShort": "The name must have at least 2 characters.",
+      "projectNameTooLong": "Name too long (100 characters max).",
+      "descriptionTooLong": "Description too long (500 characters max).",
+      "confirmRequired": "Tick the confirmation box.",
+      "invalidStatus": "Invalid status.",
+      "triageNoteTooLong": "Note too long (2000 characters max).",
+      "teamNameTooShort": "The name must have at least 2 characters.",
+      "teamNameTooLong": "Name too long (80 characters max).",
+      "invalidEmail": "Invalid e-mail address.",
+      "ldapGroupRequired": "Enter a group (DN or cn).",
+      "ldapGroupTooLong": "Group too long.",
+      "teamRequired": "Choose a team.",
+      "nameTooShort": "The name must have at least 2 characters.",
+      "nameTooLong": "Name too long.",
+      "passwordTooShort": "The password must have at least 12 characters.",
+      "passwordTooLong": "Password too long.",
+      "passwordMismatch": "The passwords do not match.",
+      "currentPasswordRequired": "Enter your current password.",
+      "passwordUnchanged": "The new password must differ from the current one."
+    },
+    "team": {
+      "not_found": "Member not found.",
+      "forbidden": "You do not have the rights needed for this action.",
+      "already_member": "This user is already in the team.",
+      "user_not_found": "No account exists for this address. Create an account invitation instead.",
+      "last_owner": "The team must keep at least one owner."
+    },
+    "invitation": {
+      "invalid": "Invalid invitation.",
+      "user_exists": "An account already exists for this address: add it directly as a member.",
+      "team_not_found": "Team not found."
+    }
+  },
+  "vuln": {
+    "back": "Explorer",
+    "rejected": "Rejected",
+    "withdrawnOn": "Withdrawn on {date}",
+    "notRated": "Not rated",
+    "percentile": "percentile {value}",
+    "epssDelta": "{value} in 7 days",
+    "published": "Published",
+    "modified": "Last modified",
+    "nvdStatus": "NVD status",
+    "ssvc": {
+      "exploitation": "Exploitation: {value}",
+      "automatable": "Automatable: {value}",
+      "technicalImpact": "Technical impact: {value}",
+      "values": {
+        "none": "None",
+        "poc": "Proof of concept",
+        "active": "Active",
+        "yes": "Yes",
+        "no": "No",
+        "partial": "Partial",
+        "total": "Total"
+      }
+    },
+    "cvssVector": "CVSS vector",
+    "description": "Description",
+    "why": "Why this priority?",
+    "noSignal": "No particular urgency signal.",
+    "kev": {
+      "added": "Added on",
+      "ransomware": "Used by ransomware"
+    },
+    "ids": {
+      "title": "Identifiers and sources",
+      "aliases": "Aliases",
+      "sources": "Sources",
+      "fetchedOn": "fetched on {date}",
+      "cwes": "Weaknesses (CWE)"
+    },
+    "matches": {
+      "title": "Your affected components",
+      "description": "Matches in your teams' projects, with each project's triage.",
+      "empty": "No component of your projects matches this vulnerability.",
+      "archived": "Archived",
+      "note": "Note: {note}",
+      "history": "Triage history ({count})",
+      "change": "{user}: {change}",
+      "deletedUser": "Deleted user"
+    },
+    "epss": {
+      "title": "EPSS score over time",
+      "description": "Probability of exploitation in the next 30 days (FIRST)",
+      "date": "Date",
+      "score": "Score",
+      "percentile": "Percentile"
+    },
+    "showTable": "Show the data as a table",
+    "packages": {
+      "title": "Affected packages",
+      "ecosystem": "Ecosystem",
+      "package": "Package",
+      "versions": "Affected versions",
+      "fixedIn": "Fixed in"
+    },
+    "source": "Source",
+    "products": {
+      "title": "Affected products",
+      "vendor": "Vendor",
+      "product": "Product",
+      "versions": "Versions",
+      "status": "Status",
+      "on": "on: {platforms}",
+      "affected": "Affected",
+      "unaffected": "Not affected",
+      "unknown": "Unknown",
+      "truncated": "First {shown} rows of {total}."
+    },
+    "metrics": {
+      "title": "CVSS metrics",
+      "description": "Every published score, by provider",
+      "provider": "Provider",
+      "version": "Version",
+      "score": "Score",
+      "vector": "Vector",
+      "primary": "primary"
+    },
+    "references": {
+      "title": "References",
+      "newTab": "(new tab)"
+    },
+    "ranges": {
+      "and": "and",
+      "allVersions": "all versions"
+    },
+    "notFound": {
+      "title": "Vulnerability not found",
+      "description": "This identifier is not in the catalog. Either it does not exist, or it has not been imported yet: the full history can take several hours on first install (see Admin → Synchronization).",
+      "search": "Search the explorer"
+    },
+    "keyFacts": {
+      "title": "Key facts",
+      "exploited": "Actively exploited",
+      "action": "Required action: {action}",
+      "affects": "Your components",
+      "affectsNone": "None of your components is affected.",
+      "components": "{count, plural, one {# component} other {# components}}",
+      "fix": "Fix",
+      "fixNone": "No fixed version announced by the sources.",
+      "distroFixed": "Fixed by the distribution for: {components}",
+      "more": "{count, plural, one {and # more (see technical details)} other {and # more (see technical details)}}",
+      "malware": "Malicious package",
+      "malwareHelp": "Remove it: any installed version must be considered compromised."
+    },
+    "details": {
+      "title": "Technical details"
+    },
+    "openFull": "Open full page"
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Page not found",
+    "description": "This address does not match any tocsin page.",
+    "back": "Back to the dashboard"
+  },
+  "project": {
+    "metaTitle": "Project",
+    "component": {
+      "noMatches": "No vulnerability to show for this component.",
+      "mostUrgent": "The {shown} most urgent of {total}: see the <link>aggregated view</link>.",
+      "matchCount": "<strong>{value}</strong> {count, plural, one {vulnerability} other {vulnerabilities}}",
+      "distroFixedCount": "{count, plural, one {including {value} fixed by the distribution} other {including {value} fixed by the distribution}}",
+      "matchedOn": "Analyzed on {date}",
+      "pending": "Analysis pending",
+      "vulnerabilities": "Vulnerabilities ({value})",
+      "edit": "Edit",
+      "save": "Save",
+      "deleting": "Deleting…",
+      "delete": "Delete the component",
+      "actions": "Actions for {label}",
+      "editTitle": "Edit the component",
+      "deleteTitle": "Delete this component?",
+      "deleteHelp": "“{label}” and its matches will be deleted; the project triage is kept.",
+      "cancel": "Cancel"
+    },
+    "hideDistroFixed": "Hide the vulnerabilities fixed by the distribution",
+    "showDistroFixed": "Also show the vulnerabilities fixed by the distribution",
+    "back": "Projects",
+    "archived": "Archived",
+    "yourRole": "Your role: {role}",
+    "mutedTitle": "You no longer receive notifications for this project",
+    "unmute": "Turn my notifications back on",
+    "mute": "Mute for me",
+    "restore": "Restore",
+    "archive": "Archive",
+    "archivedHelp": "Archived project: it no longer appears in the dashboard or in the “my components” filters.",
+    "views": "Project views",
+    "componentsTab": "Components ({count})",
+    "vulnsTab": "Project vulnerabilities",
+    "addTitle": "Add a component",
+    "addDescription": "Names are normalized following the ecosystem rules; the analysis starts automatically.",
+    "noComponents": "No component yet.",
+    "vulnsTotal": "{value} {count, plural, one {vulnerability} other {vulnerabilities}} across all components, most urgent first.",
+    "vulnsTotalOpen": "{value} {count, plural, one {unhandled vulnerability} other {unhandled vulnerabilities}} across all components, most urgent first.",
+    "hideClosed": "Hide the triaged ones (fixed, accepted, not applicable)",
+    "showClosed": "Include the triaged ones",
+    "nothing": "Nothing to show.",
+    "columns": {
+      "priority": "Prio.",
+      "vulnerability": "Vulnerability",
+      "components": "Components",
+      "triage": "Triage"
+    },
+    "triageAction": "triage",
+    "deleteTitle": "Delete the project",
+    "deleteHelp": "Permanently deletes the project, its components, their matches and the triage. Prefer archiving to keep the history.",
+    "deleteConfirm": "I confirm the deletion of “{name}”",
+    "deleteSubmit": "Delete permanently",
+    "summary": {
+      "title": "Risk summary",
+      "p1": "P1 · act now",
+      "p2": "P2 · high priority",
+      "kev": "Exploited (KEV)",
+      "untriaged": "Untriaged",
+      "open": "{count, plural, one {of # open vulnerability} other {of # open vulnerabilities}}"
+    },
+    "vulnsTabCount": "Vulnerabilities ({count})",
+    "addClose": "Close the form"
+  },
+  "projects": {
+    "muted": "Notifications muted",
+    "archived": "Archived",
+    "components": "Components",
+    "open": "Vulnerabilities to handle",
+    "openP1": "including {count} P1",
+    "title": "Projects",
+    "intro": "Each project groups the components (packages, operating systems, products) whose vulnerabilities you track.",
+    "empty": "No active project. Create one to start tracking your components.",
+    "archivedList": "Archived projects ({count})",
+    "new": {
+      "title": "New project",
+      "description": "In a team where you are at least a member.",
+      "noTeam": "You are not a member of any team with a sufficient role.",
+      "team": "Team",
+      "name": "Name",
+      "description_": "Description",
+      "optional": "(optional)",
+      "pending": "Creating…",
+      "submit": "Create the project"
+    }
+  },
+  "projectActions": {
+    "matching": {
+      "downloading": "The advisories of this distribution are being downloaded; the analysis will complete afterwards.",
+      "started": "The analysis has started.",
+      "deferred": "The analysis will start when the worker is available."
+    },
+    "componentAdded": "Component added.",
+    "componentUpdated": "Component updated.",
+    "componentDeleted": "Component deleted.",
+    "triageSaved": "Triage saved.",
+    "noChange": "No change."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "unread": "{count, plural, =0 {No unread notification.} one {# unread notification.} other {# unread notifications.}}",
+    "markAllRead": "Mark all as read",
+    "markAllReadKind": "Mark all as read (this type)",
+    "settings": "Settings",
+    "filterLabel": "Filter by type",
+    "all": "All",
+    "empty": "No notification.",
+    "emptyKind": "No notification of this type.",
+    "unreadSr": "Unread",
+    "new": "New",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread"
+  },
+  "notificationSettings": {
+    "title": "Notifications",
+    "intro": "Choose what reaches your inbox and your e-mail.",
+    "prefs": {
+      "title": "Preferences",
+      "description": "The thresholds apply to new matches in your projects (not muted).",
+      "inApp": "In the application",
+      "notifyFor": "Notify me for",
+      "email": "By e-mail",
+      "noSmtpTitle": "E-mail not configured on this server",
+      "noSmtp": "The administrator has not set an SMTP server (<code>SMTP_HOST</code>). Your preferences are saved but no e-mail will be sent.",
+      "emailEnabled": "Receive e-mails",
+      "frequency": "Frequency",
+      "immediate": "Immediately",
+      "daily": "Daily summary",
+      "threshold": "Threshold",
+      "saving": "Saving…",
+      "save": "Save",
+      "invalid": "Invalid preferences.",
+      "saved": "Preferences saved."
+    },
+    "muted": {
+      "title": "Muted projects",
+      "description": "No notification for these projects; they stay visible.",
+      "empty": "None. Use “Mute for me” on a <link>project</link> page.",
+      "unmute": "Turn back on"
+    }
+  },
+  "teamActions": {
+    "memberAdded": "Member added.",
+    "roleUpdated": "Role updated.",
+    "memberRemoved": "Member removed.",
+    "invitationEmailed": "Invitation created for {email}. An e-mail with this link will be sent; you can also pass it on yourself (shown only once).",
+    "invitationCreated": "Invitation created for {email}. Pass this link on (shown only once).",
+    "invitationNotFound": "Invitation not found.",
+    "invitationRevoked": "Invitation revoked.",
+    "invitationNotPending": "This invitation is no longer pending."
+  },
+  "teams": {
+    "title": "Teams",
+    "intro": "Projects belong to a team; your rights depend on your role in it.",
+    "personal": "Personal",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "new": {
+      "title": "New team",
+      "description": "You will be its owner.",
+      "name": "Name",
+      "pending": "Creating…",
+      "submit": "Create the team"
+    }
+  },
+  "team": {
+    "metaTitle": "Team",
+    "back": "Teams",
+    "personal": "Personal",
+    "yourRole": "Your role: {role}",
+    "members": {
+      "title": "Members",
+      "description": "“LDAP” memberships are synchronized at each sign-in; editing them makes them manual.",
+      "user": "User",
+      "role": "Role",
+      "actions": "Actions",
+      "you": "(you)",
+      "roleOf": "Role of {name}",
+      "apply": "Apply",
+      "leave": "Leave",
+      "remove": "Remove"
+    },
+    "add": {
+      "title": "Add an existing user",
+      "description": "The account must already exist (local or LDAP).",
+      "email": "E-mail",
+      "pending": "Adding…",
+      "submit": "Add"
+    },
+    "invite": {
+      "title": "Invite someone without an account",
+      "description": "Creates a single-use sign-up link, valid for 7 days.",
+      "pending": "Pending invitations",
+      "expires": "expires {date}",
+      "revoke": "Revoke"
+    }
+  },
+  "adminActions": {
+    "ownRole": "You cannot change your own role.",
+    "roleFailed": "Could not change the role.",
+    "roleUpdated": "Role updated.",
+    "ownBan": "You cannot ban yourself.",
+    "banFailed": "Could not ban this user.",
+    "banned": "User banned.",
+    "unbanFailed": "Could not unban this user.",
+    "unbanned": "User unbanned.",
+    "sessionsFailed": "Could not revoke the sessions.",
+    "sessionsRevoked": "Sessions revoked.",
+    "mappingExists": "This mapping already exists.",
+    "mappingAdded": "Mapping added. It applies at each user's next sign-in.",
+    "mappingNotFound": "Mapping not found.",
+    "mappingDeleted": "Mapping deleted.",
+    "ldapTest": {
+      "notConfigured": "LDAP is not configured (LDAP_URL and LDAP_USER_BASE_DN).",
+      "invalidUsername": "Invalid username.",
+      "failed": "Failed: {error}",
+      "failedUnknown": "Failed: unknown LDAP error.",
+      "outcomes": {
+        "bound": "Connection and service bind succeeded.",
+        "userNotFound": "Connection succeeded, no user found.",
+        "userAmbiguous": "Connection succeeded, several users match.",
+        "userFound": "Connection succeeded, user found."
+      }
+    }
+  },
+  "admin": {
+    "nav": {
+      "users": "Users",
+      "invitations": "Invitations",
+      "ldap": "LDAP",
+      "sync": "Sync"
+    },
+    "users": {
+      "title": "Users",
+      "description": "{count, plural, one {# account} other {# accounts}}. Banning a user also revokes their sessions.",
+      "columns": {
+        "user": "User",
+        "globalRole": "Global role",
+        "sessions": "Sessions",
+        "actions": "Actions"
+      },
+      "banned": "Banned",
+      "bannedWithReason": "Banned: {reason}",
+      "adminSelf": "Administrator (you)",
+      "roleOf": "Global role of {name}",
+      "apply": "Apply",
+      "revokeSessions": "Revoke sessions",
+      "unban": "Unban",
+      "ban": "Ban",
+      "reasonPlaceholder": "Reason (optional)",
+      "reasonOf": "Reason for banning {name}"
+    },
+    "invitations": {
+      "newTitle": "New invitation",
+      "newDescription": "Single-use sign-up link, valid for 7 days. Only its hash is stored.",
+      "recentTitle": "Recent invitations",
+      "empty": "No invitations.",
+      "columns": {
+        "email": "E-mail",
+        "team": "Team",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "byExpires": "by {name} · expires {date}",
+      "status": {
+        "pending": "Pending",
+        "used": "Used",
+        "revoked": "Revoked",
+        "expired": "Expired"
+      },
+      "revoke": "Revoke",
+      "linkNotice": "The link is only shown when it is created. If it is lost, revoke the invitation and create a new one."
+    },
+    "ldap": {
+      "notConfigured": "LDAP not configured",
+      "notConfiguredHint": "Set at least LDAP_URL and LDAP_USER_BASE_DN to enable LDAP sign-in. Mappings can be prepared right now.",
+      "mappingsTitle": "Group → team mappings",
+      "mappingsDescription": "Case-insensitive comparison on the group's full DN or cn. A user without a matching group cannot sign in. Changes apply at their next sign-in.",
+      "empty": "No mappings.",
+      "columns": {
+        "group": "Group",
+        "team": "Team",
+        "role": "Role",
+        "actions": "Actions"
+      },
+      "roleFor": "Role for {group}",
+      "apply": "Apply",
+      "delete": "Delete",
+      "groupLabel": "LDAP group (DN or cn)",
+      "choose": "Choose…",
+      "adding": "Adding…",
+      "add": "Add the mapping",
+      "testTitle": "Test the connection",
+      "server": "Server: {url}",
+      "testUsername": "Username to look up (optional)",
+      "testing": "Testing…",
+      "dn": "DN",
+      "email": "E-mail",
+      "groups": "Groups",
+      "noGroups": "none"
+    },
+    "sync": {
+      "sending": "Sending…",
+      "status": {
+        "idle": "Never run",
+        "running": "Running",
+        "ok": "OK",
+        "partial": "Partial",
+        "error": "Error"
+      },
+      "worker": {
+        "title": "Worker configuration",
+        "declared": "Reported by the worker at its last start ({date}). Only whether values are present is known, never their content.",
+        "undeclared": "The worker has not reported its configuration yet: it has not started since the update, or it is not running.",
+        "syncDisabled": "Synchronisations are disabled (SYNC_DISABLED).",
+        "columns": {
+          "item": "Item",
+          "state": "State",
+          "effect": "Effect"
+        },
+        "states": {
+          "ok": "Configured",
+          "missing": "Missing",
+          "rejected": "Rejected?",
+          "unknown": "Unknown"
+        },
+        "rejectedHint": "Last error was HTTP 401/403: check the value.",
+        "items": {
+          "nvd": {
+            "name": "NVD API key",
+            "present": "About 50 requests / 30 s.",
+            "missing": "Without a key: 5 requests / 30 s, the NVD backfill is about 10 times slower."
+          },
+          "github": {
+            "name": "GitHub token",
+            "present": "GitHub Advisories: 5,000 requests / hour.",
+            "missing": "Without a token: 60 requests / hour, the GitHub Advisories backfill is very slow."
+          },
+          "smtp": {
+            "name": "SMTP server",
+            "present": "E-mail notifications and alerts enabled.",
+            "missing": "E-mails disabled: in-app notifications only."
+          }
+        }
+      },
+      "sources": {
+        "title": "Sources",
+        "description": "State of each source's last run. “Re-run” adds the job to the worker queue.",
+        "columns": {
+          "source": "Source",
+          "status": "Status",
+          "lastSuccess": "Last success",
+          "lastRun": "Last run",
+          "rerun": "Re-run"
+        },
+        "stale": "Late",
+        "staleTitle": "Last success more than {hours} h ago",
+        "lastSuccessShort": "Last success: {date}",
+        "items": "{count, plural, one {# item} other {# items}}"
+      },
+      "jobs": {
+        "incremental": "Incremental",
+        "backfill": "Backfill",
+        "sync": "Synchronise",
+        "refresh": "Refresh"
+      },
+      "backfill": {
+        "done": "Done",
+        "running": "Running",
+        "pending": "Not started"
+      },
+      "history": {
+        "title": "First sync",
+        "description": "{years, plural, =0 {Each source first loads the last 7 days, then 30 days, 90 days, one year, then year by year back to 1999 (SYNC_HISTORY_YEARS=0: the whole history).} one {Each source first loads the last 7 days, then 30 days, 90 days, then one year (SYNC_HISTORY_YEARS=#).} other {Each source first loads the last 7 days, then 30 days, 90 days, one year, then year by year back to # years (SYNC_HISTORY_YEARS).}}",
+        "coveredSince": "Published since {date} loaded · target: {limit}",
+        "firstTier": "Last 7 days first · target: {limit}",
+        "complete": "Complete, since {limit}",
+        "ghsaType": "{type} in progress",
+        "ghsaTypes": {
+          "reviewed": "reviewed advisories",
+          "malware": "malicious packages",
+          "unreviewed": "unreviewed advisories"
+        },
+        "cve5Recent": "Daily deltas of the last {days} days",
+        "cve5Archive": "Full archive of {date}: {processed} files read",
+        "cve5ArchivePending": "Full archive",
+        "stepDone": "Done",
+        "stepCurrent": "In progress",
+        "stepPending": "To do"
+      },
+      "osv": {
+        "title": "OSV per distribution",
+        "description": "Tracked folders (from the declared components)",
+        "empty": "No folder synchronised: declare an operating system in a project."
+      },
+      "maintenance": {
+        "title": "Maintenance",
+        "run": "Run",
+        "dictionaries": {
+          "label": "Rebuild the dictionaries",
+          "description": "Package and product autocompletion."
+        },
+        "purge": {
+          "label": "Purge old data",
+          "description": "Sync history, EPSS, read notifications, sent e-mails, audit log (every night)."
+        }
+      },
+      "actions": {
+        "unknownJob": "Unknown job.",
+        "unreachable": "The worker cannot be reached (never started?). Try again once the worker is running.",
+        "queued": "Job added to the queue."
+      }
+    },
+    "title": "Administration"
+  },
+  "login": {
+    "title": "Sign in",
+    "description": "Accounts are created on an administrator's invitation.",
+    "username": "Username",
+    "email": "E-mail",
+    "password": "Password",
+    "pending": "Signing in…",
+    "submit": "Sign in",
+    "success": "Signed in, redirecting…",
+    "tabs": {
+      "ldap": "Directory (LDAP)",
+      "local": "Local account"
+    },
+    "errors": {
+      "missingFields": "Enter your username and password.",
+      "tooManyAttempts": "Too many attempts. Try again in a minute.",
+      "suspended": "This account is suspended. Contact an administrator.",
+      "ldapUnavailable": "LDAP directory unavailable. Try again later.",
+      "ldapInvalid": "Invalid credentials or access not allowed.",
+      "localInvalid": "Incorrect e-mail or password.",
+      "failed": "Sign-in failed. Try again.",
+      "unreachable": "Server unreachable. Check your connection."
+    }
+  },
+  "invite": {
+    "metaTitle": "Invitation",
+    "invalidTitle": "Invalid invitation",
+    "invalidDescription": "This link is invalid, has expired or has already been used. Ask an administrator for a new invitation.",
+    "goToLogin": "Go to sign-in",
+    "title": "Create your account",
+    "joinTeam": "You will join the team “{team}” as {role}.",
+    "personalSpace": "You will get a personal space to track your projects.",
+    "validUntil": "Link valid until {date}.",
+    "form": {
+      "email": "E-mail",
+      "name": "Display name",
+      "password": "Password",
+      "passwordHelp": "12 characters minimum. A passphrase is recommended.",
+      "confirm": "Confirmation",
+      "pending": "Creating…",
+      "submit": "Create my account"
+    },
+    "errors": {
+      "userExists": "An account already exists for this address. Sign in.",
+      "invalid": "This invitation is invalid, expired or already used.",
+      "failed": "Account creation failed. Try again."
+    }
+  },
+  "account": {
+    "password": {
+      "title": "Password",
+      "description": "Changing the password closes your other sessions.",
+      "ldap": "Your account is managed by the LDAP directory: change your password there.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirmation",
+      "pending": "Changing…",
+      "submit": "Change the password"
+    },
+    "sessions": {
+      "title": "Active sessions",
+      "description": "Close the sessions you do not recognise.",
+      "browser": "Browser",
+      "unknownDevice": "Unknown device",
+      "current": "This session",
+      "unknownIp": "Unknown IP",
+      "details": "{ip} · opened {opened} · expires {expires}",
+      "close": "Close",
+      "closeOthers": "Close all other sessions"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Interface and e-mail language. Your choice is saved to your account."
+    },
+    "actions": {
+      "passwordFailed": "Incorrect current password, or this account has no local password.",
+      "passwordChanged": "Password changed. Your other sessions have been closed.",
+      "currentSession": "Use “Sign out” to close the current session.",
+      "sessionNotFound": "Session not found.",
+      "sessionClosed": "Session closed.",
+      "othersClosed": "Other sessions closed."
+    }
+  },
+  "emails": {
+    "notifications": {
+      "meta": "P{priority} · severity: {severity}",
+      "dailySubject": "[tocsin] Daily summary: {count, plural, one {# notification} other {# notifications}}",
+      "oneSubject": "[tocsin] {kind}: {id}",
+      "oneSubjectWithComponent": "[tocsin] {kind}: {id} ({component})",
+      "manySubject": "[tocsin] {count} new notifications",
+      "dailyIntro": "Here are the notifications of the last 24 hours about your projects.",
+      "immediateIntro": "{count, plural, one {A new vulnerability affects your projects.} other {New vulnerabilities affect your projects.}}",
+      "footer": "You receive this e-mail because e-mail notifications are enabled in your tocsin preferences.",
+      "inboxText": "Inbox: {url}",
+      "openInbox": "Open the inbox"
+    },
+    "invitation": {
+      "invitedBy": "{inviter} invites you",
+      "invited": "You are invited",
+      "team": ", in the team “{team}”",
+      "teamWithRole": ", in the team “{team}” (role: {role})",
+      "intro": "{who} to create an account on tocsin{where}.",
+      "subject": "[tocsin] Invitation to create your account",
+      "validity": "This link is personal, single-use, and expires on {date} (UTC).",
+      "ignore": "If you were not expecting this invitation, simply ignore this e-mail.",
+      "openLink": "To create your account, open this link:",
+      "button": "Create my account"
+    },
+    "staleSources": {
+      "line": "{source}: last success {date} (threshold {hours} h)",
+      "oneSubject": "[tocsin] Late source: {source}",
+      "manySubject": "[tocsin] {count} late sources",
+      "intro": "The following sources have not synchronised successfully for longer than expected:",
+      "outro": "Check the worker logs and the Sync page.",
+      "open": "Open the Sync page",
+      "footer": "You receive this e-mail because you are a tocsin administrator."
+    }
+  },
+  "names": {
+    "bootstrapAdmin": "Administrator",
+    "personalTeam": "{name}’s space"
+  }
+}

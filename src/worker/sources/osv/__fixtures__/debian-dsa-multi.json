@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.7.3",
+  "id": "DSA-5621-1",
+  "published": "2024-02-14T00:00:00Z",
+  "modified": "2026-11-20T01:19:09.683Z",
+  "upstream": [
+    "CVE-2023-4408",
+    "CVE-2023-50387",
+    "CVE-2023-50868",
+    "CVE-2023-5517",
+    "CVE-2023-5679",
+    "DEBIAN-CVE-2023-4408",
+    "DEBIAN-CVE-2023-50387",
+    "DEBIAN-CVE-2023-50868",
+    "DEBIAN-CVE-2023-5517",
+    "DEBIAN-CVE-2023-5679"
+  ],
+  "summary": "bind9 - security update",
+  "affected": [
+    {
+      "package": {
+        "name": "bind9",
+        "ecosystem": "Debian:12",
+        "purl": "pkg:deb/debian/bind9?arch=source&distro=bookworm"
+      },
+      "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "1:9.18.24-1" }] }],
+      "versions": ["1:9.18.12-1", "1:9.18.13-1", "1:9.18.16-1", "1:9.18.16-1~deb12u1", "1:9.18.19-1~deb12u1"]
+    }
+  ],
+  "references": [{ "type": "ADVISORY", "url": "https://www.debian.org/security/2024/dsa-5621" }]
+}
