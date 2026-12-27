@@ -31,3 +31,4 @@ test
 docker-compose.test.yml
 vitest.integration.config.mts
 playwright.config.ts
+docs/screenshots

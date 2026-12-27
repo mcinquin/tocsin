@@ -6,7 +6,7 @@
       "siblings_only": true,
     },
     "MD033": {
-      "allowed_elements": ["br"],
+      "allowed_elements": ["br", "details", "summary"],
     },
   },
   "globs": ["**/*.md"],

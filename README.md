@@ -6,6 +6,33 @@ Self-hosted vulnerability aggregator (NVD, GHSA, CISA KEV, EPSS) that tracks the
 
 > Work in progress: the MVP is being built.
 
+## Screenshots
+
+**Dashboard**: what to triage first in your projects, urgent and exploited vulnerabilities, trends.
+
+![Dashboard of the user's components: vulnerabilities to triage, P1/P2 and KEV counters, look-at-first list](docs/screenshots/dashboard.webp)
+
+**Explorer**: full-text search over the whole catalogue, quick filters, priority stripes, affected products.
+
+![Explorer: search bar, quick filters and the vulnerability table sorted by publication date](docs/screenshots/explorer.webp)
+
+**Vulnerability panel**: why it is urgent, exploitation (KEV, EPSS), your affected components and their triage.
+
+![Side panel of CVE-2021-44228: key facts, EPSS, affected components and triage form](docs/screenshots/vulnerability.webp)
+
+**Project**: risk summary and the vulnerabilities of its components, most urgent first.
+
+![Project page: P1, P2, KEV and untriaged counters above the project's vulnerability table](docs/screenshots/project.webp)
+
+<details>
+<summary>Dark mode</summary>
+
+![Dashboard in dark mode](docs/screenshots/dashboard-dark.webp)
+
+</details>
+
+The screenshots use the fictional catalogue of the end-to-end tests (`e2e/fixtures`).
+
 ## Data flow
 
 ```mermaid
