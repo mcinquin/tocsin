@@ -12,8 +12,7 @@ RUN --mount=type=cache,target=/root/.npm \
 FROM deps AS builder
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY . .
-RUN --mount=type=cache,target=/app/.next/cache npm run build \
-  && npm prune --omit=dev
+RUN --mount=type=cache,target=/app/.next/cache npm run build
 
 # ── Runtime (web, worker and migrate share one image) ─────────────────────────
 FROM node:26.15-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runner
@@ -30,10 +29,9 @@ RUN addgroup --system --gid 1111 tocsin \
 # Next standalone server (includes its traced node_modules).
 COPY --from=builder --chown=tocsin:tocsin /app/.next/standalone ./
 COPY --from=builder --chown=tocsin:tocsin /app/.next/static ./.next/static
-# Worker + migrations: bundled code with external production dependencies.
+# Worker + migrations: self-contained bundles (dependencies included), plus the SQL migrations.
 COPY --from=builder --chown=tocsin:tocsin /app/dist ./dist
 COPY --from=builder --chown=tocsin:tocsin /app/drizzle ./drizzle
-COPY --from=builder --chown=tocsin:tocsin /app/node_modules ./node_modules
 
 RUN rm -rf /usr/local/bin/corepack /usr/local/bin/npm /usr/local/bin/npx \
   /usr/local/lib/node_modules/corepack /usr/local/lib/node_modules/npm
