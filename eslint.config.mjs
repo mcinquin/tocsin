@@ -69,6 +69,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "dist/**",
     "coverage/**",
+    "data/**",
     "drizzle/**",
     "next-env.d.ts",
     "commitlint.config.mjs",

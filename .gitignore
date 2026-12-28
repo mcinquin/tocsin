@@ -11,7 +11,7 @@ build/
 .env.*
 !.env.example
 
-# Local runtime data (SQLite, etc.)
+# Persistent data of docker-compose.yml (DATA_DIR): PostgreSQL files, worker scratch space
 /data/
 /dist/
 

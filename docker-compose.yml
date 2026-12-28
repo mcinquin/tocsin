@@ -1,28 +1,70 @@
 # tocsin — production-like stack. Put a TLS reverse proxy in front of `web`.
+# Every ${VAR} below is read from the .env file next to this one.
 name: tocsin
 
+# Connection settings shared by migrate, web and worker. The password goes through PGPASSWORD
+# (read by node-postgres) instead of the URL, so it may contain any character.
+x-db-env: &db-env
+  DATABASE_URL: postgres://${POSTGRES_USER:-tocsin}@db:5432/${POSTGRES_DB:-tocsin}
+  PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+
+# Every container: no privilege escalation, no Linux capabilities, rotated logs.
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
 x-app: &app
+  <<: *hardening
   image: ghcr.io/mcinquin/tocsin:latest
-  build: .
   env_file: .env
-  environment:
-    DATABASE_URL: postgres://tocsin:${POSTGRES_PASSWORD:-tocsin}@db:5432/tocsin
+  environment: *db-env
   depends_on:
     db:
       condition: service_healthy
   restart: unless-stopped
 
 services:
-  db:
-    image: postgres:17-alpine
-    environment:
-      POSTGRES_USER: tocsin
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tocsin}
-      POSTGRES_DB: tocsin
+  # Docker creates missing bind-mount folders as root: hand them to the users of db (postgres,
+  # uid 70) and worker (tocsin, uid 1111) before either starts. Top folders only, not recursive.
+  data-init:
+    <<: *hardening
+    image: ghcr.io/mcinquin/tocsin:latest
+    user: "0:0"
+    cap_add:
+      - CHOWN
+      - FOWNER
+    command:
+      - sh
+      - -c
+      - chown 70:70 /data/postgres && chmod 700 /data/postgres && chown 1111:1111 /data/worker-tmp && chmod 700 /data/worker-tmp
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - ${DATA_DIR:-./data}/postgres:/data/postgres
+      - ${DATA_DIR:-./data}/worker-tmp:/data/worker-tmp
+    restart: "no"
+
+  db:
+    <<: *hardening
+    image: postgres:17-alpine
+    user: "70:70"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tocsin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-tocsin}
+    volumes:
+      - ${DATA_DIR:-./data}/postgres:/var/lib/postgresql/data
+    # Not published on the host: only the other services reach it, on the compose network.
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tocsin -d tocsin"]
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -32,7 +74,7 @@ services:
     <<: *app
     command: ["node", "dist/migrate.mjs"]
     environment:
-      DATABASE_URL: postgres://tocsin:${POSTGRES_PASSWORD:-tocsin}@db:5432/tocsin
+      <<: *db-env
       TOCSIN_ROLE: migrate
     restart: "no"
 
@@ -41,22 +83,20 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+    # Loopback only: the reverse proxy on the host is the single way in. WEB_PORT changes the
+    # host port; the app listens on 3000 inside the container.
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
 
   worker:
     <<: *app
     command: ["node", "dist/worker.mjs"]
     environment:
-      DATABASE_URL: postgres://tocsin:${POSTGRES_PASSWORD:-tocsin}@db:5432/tocsin
+      <<: *db-env
       TOCSIN_ROLE: worker
-    # CVE List V5 baseline and large OSV dumps need ~2 GB of scratch space.
+    # Scratch space: the CVE List V5 baseline and large OSV dumps need about 2 GB.
     volumes:
-      - worker-tmp:/tmp
+      - ${DATA_DIR:-./data}/worker-tmp:/tmp
     depends_on:
       migrate:
         condition: service_completed_successfully
-
-volumes:
-  pgdata:
-  worker-tmp:

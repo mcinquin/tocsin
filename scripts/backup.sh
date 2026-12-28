@@ -13,7 +13,7 @@
 #   BACKUP_DIR              target directory (default: <repo>/backups)
 #   BACKUP_RETENTION_DAYS   delete dumps older than this many days, 0 = keep all (default: 14)
 #   DB_SERVICE              compose service of PostgreSQL (default: db)
-#   POSTGRES_USER / POSTGRES_DB   (default: tocsin / tocsin, as in docker-compose.yml)
+#   POSTGRES_USER / POSTGRES_DB   (default: read from the running database container)
 #   COMPOSE_FILE, COMPOSE_PROJECT_NAME   honoured by docker compose as usual
 #
 # Exit codes: 0 success, 1 usage or configuration error, 2 database service not running,
@@ -38,8 +38,6 @@ cd "$(dirname "$0")/.."
 BACKUP_DIR="${BACKUP_DIR:-$PWD/backups}"
 RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-14}"
 DB_SERVICE="${DB_SERVICE:-db}"
-DB_USER="${POSTGRES_USER:-tocsin}"
-DB_NAME="${POSTGRES_DB:-tocsin}"
 
 log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >&2; }
 
@@ -56,6 +54,10 @@ if [[ -z "$(docker compose ps --status running --quiet "$DB_SERVICE" 2>/dev/null
   log "error: compose service '$DB_SERVICE' is not running (docker compose up -d $DB_SERVICE)"
   exit 2
 fi
+
+# Same role and database as the running container (POSTGRES_USER / POSTGRES_DB in .env).
+DB_USER="${POSTGRES_USER:-$(docker compose exec -T "$DB_SERVICE" printenv POSTGRES_USER)}"
+DB_NAME="${POSTGRES_DB:-$(docker compose exec -T "$DB_SERVICE" printenv POSTGRES_DB)}"
 
 umask 077
 mkdir -p "$BACKUP_DIR"

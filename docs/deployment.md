@@ -8,26 +8,31 @@ a TLS reverse proxy.
 
 - Docker Engine with the Compose plugin (`docker compose`).
 - About 2 CPU cores and 4 GB RAM. The first backfills are the heaviest phase.
-- Disk: allow 20 GB for PostgreSQL (`pgdata` volume) and about 2 GB of scratch space for the
-  worker (`worker-tmp` volume: CVE List V5 baseline and OSV dumps).
+- Disk, in `DATA_DIR` (default `./data`): allow 20 GB for PostgreSQL (`postgres/`) and about 2 GB of
+  scratch space for the worker (`worker-tmp/`: CVE List V5 baseline and OSV dumps).
 - Outbound HTTPS from the worker to `services.nvd.nist.gov`, `api.github.com`, `github.com` and
   `*.githubusercontent.com` (CVE List V5 release downloads), `www.cisa.gov`, `epss.empiricalsecurity.com`,
   `osv-vulnerabilities.storage.googleapis.com` and `api.osv.dev`.
 - A reverse proxy that terminates TLS (Caddy or nginx examples below). The compose file publishes
-  the web app on `127.0.0.1:3000` only.
+  the web app on `127.0.0.1:3000` only (`WEB_PORT` changes the host port).
 
 ## Services
 
-| Service   | Role                                                                                                           |
-| --------- | -------------------------------------------------------------------------------------------------------------- |
-| `db`      | PostgreSQL 17, data in the `pgdata` volume. Not published on the host.                                         |
-| `migrate` | Runs `node dist/migrate.mjs` once and exits. `web` and `worker` start only after it completes successfully.    |
-| `web`     | Next.js server on port 3000, bound to `127.0.0.1:3000`. Health check: `GET /api/health` (checks the database). |
-| `worker`  | pg-boss worker: scheduled syncs, backfills, matching, notifications, e-mails, retention. Run exactly one.      |
+| Service     | Role                                                                                                           |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| `data-init` | Runs once as root: creates `DATA_DIR/postgres` and `DATA_DIR/worker-tmp` and gives them to uid 70 and 1111.    |
+| `db`        | PostgreSQL 17 running as uid 70, data files in `DATA_DIR/postgres`. Not published on the host.                 |
+| `migrate`   | Runs `node dist/migrate.mjs` once and exits. `web` and `worker` start only after it completes successfully.    |
+| `web`       | Next.js server on port 3000, bound to `127.0.0.1:${WEB_PORT}` (default 3000). Health check: `GET /api/health`. |
+| `worker`    | pg-boss worker: scheduled syncs, backfills, matching, notifications, e-mails, retention. Run exactly one.      |
 
-All four use the same image (`ghcr.io/mcinquin/tocsin:latest`, or built locally from the
-`Dockerfile`) and read `.env`. Compose overrides `DATABASE_URL` so it points at the `db` service
-and uses `POSTGRES_PASSWORD`.
+Every service except `db` uses the tocsin image `ghcr.io/mcinquin/tocsin:latest`. Compose never
+builds it: `docker compose pull` fetches it, or `docker build -t ghcr.io/mcinquin/tocsin:latest .`
+builds it from the `Dockerfile`. `migrate`, `web` and `worker` read `.env`. Every container runs
+without Linux capabilities (only `CHOWN` and `FOWNER` for `data-init`) and with
+`no-new-privileges`, and its logs rotate at 5 × 10 MB. Compose overrides `DATABASE_URL` so it
+points at the `db` service,
+and passes `POSTGRES_PASSWORD` to the app as `PGPASSWORD`.
 
 ## Configuration
 
@@ -36,10 +41,16 @@ unset, so defaults apply.
 
 ### Database
 
-| Variable            | Purpose                                                                                                   |
-| ------------------- | --------------------------------------------------------------------------------------------------------- |
-| `POSTGRES_PASSWORD` | Password of the `tocsin` PostgreSQL user. Used by compose for `db` and in the `DATABASE_URL` it injects.  |
-| `DATABASE_URL`      | Connection string. Ignored with the provided compose file, which sets it. Needed for a non-compose setup. |
+| Variable            | Purpose                                                                                                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POSTGRES_PASSWORD` | Required by compose. Password of the PostgreSQL role. Any character works: compose hands it to the app as `PGPASSWORD`, never inside a URL.                          |
+| `POSTGRES_USER`     | PostgreSQL role (default `tocsin`).                                                                                                                                  |
+| `DATA_DIR`          | Host folder of the persistent data (default `./data`, relative to `docker-compose.yml`): `postgres/` for the database, `worker-tmp/` for the worker's scratch space. |
+| `POSTGRES_DB`       | Database name (default `tocsin`).                                                                                                                                    |
+| `DATABASE_URL`      | Connection string. Ignored with the provided compose file, which builds it from the values above. Needed for a non-compose setup.                                    |
+
+PostgreSQL creates the role, its password and the database only when the data folder is empty. Changing these values afterwards does not change an existing database: run
+`ALTER ROLE ... PASSWORD` in the `db` container first, then update `.env`.
 
 ### Authentication
 
@@ -114,6 +125,7 @@ pg-boss cleans up its own job table: finished jobs are deleted after 7 days.
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `DEFAULT_LOCALE` | `en` (default) or `fr`. Language of the interface and of the e-mails for users who never picked one; the browser language comes first in the interface. Invitation e-mails always use this value. |
 | `LOG_LEVEL`      | `fatal`, `error`, `warn`, `info` (default), `debug`, `trace`.                                                                                                                                     |
+| `WEB_PORT`       | Host port compose publishes the web app on, bound to `127.0.0.1` (default 3000). Change it when another service already uses 3000, and point the reverse proxy at it. The container keeps 3000.   |
 
 ### Language
 
@@ -136,7 +148,7 @@ cp .env.example .env
 # edit .env: POSTGRES_PASSWORD, BETTER_AUTH_SECRET, BETTER_AUTH_URL, ADMIN_EMAIL, ADMIN_PASSWORD,
 # NVD_API_KEY, GITHUB_TOKEN (and SMTP / LDAP if needed)
 docker compose up -d          # pulls ghcr.io/mcinquin/tocsin:latest
-# or build the image locally: docker compose up -d --build
+# or build the image locally first: docker build -t ghcr.io/mcinquin/tocsin:latest .
 docker compose ps
 docker compose logs -f worker
 ```
@@ -237,7 +249,7 @@ page). Next.js does not expose the TCP peer address to the app directly. It only
 | `TRUSTED_PROXIES=172.18.0.1` (or a CIDR range) | Multi-value `X-Forwarded-For` lists are read right to left, skipping the listed proxies. Use it when a proxy appends (`$proxy_add_x_forwarded_for`) or when there are several proxy hops.                                         |
 
 Each mode trusts what the proxy sends, so the app must not be reachable without going through the
-proxy. Keep the `127.0.0.1:3000` binding, and never publish port 3000 on a public interface. A
+proxy. Keep the `127.0.0.1` binding, and never publish the web port on a public interface. A
 client that can reach the app directly can forge these headers and get a fresh rate-limit bucket
 for every request.
 
@@ -247,7 +259,7 @@ for every request.
 cd tocsin
 scripts/backup.sh                 # recommended before every upgrade
 git pull                          # docker-compose.yml, scripts, docs
-docker compose pull               # or: docker compose build
+docker compose pull               # or: docker build -t ghcr.io/mcinquin/tocsin:latest .
 docker compose up -d
 docker compose logs -f migrate worker
 ```
@@ -258,6 +270,21 @@ Read the release notes for changes to `.env`.
 On start, the worker re-matches every component that has not been matched yet, including those
 whose matches a migration has reset. A distribution release brings tens of thousands of matches,
 so this first pass can take a few minutes.
+
+### Moving from the Docker volumes
+
+Earlier versions kept the database in a Docker volume named `tocsin_pgdata`. To move it into the
+data folder, stop the stack, copy the files with their owner, then start again:
+
+```bash
+docker compose down
+mkdir -p data/postgres            # or $DATA_DIR/postgres
+docker run --rm -v tocsin_pgdata:/from -v "$PWD/data/postgres":/to alpine cp -a /from/. /to/
+docker compose up -d
+```
+
+Once the app shows your data, delete the old volumes with
+`docker volume rm tocsin_pgdata tocsin_worker-tmp`. The second one only held scratch files.
 
 ## Backup and restore
 
@@ -275,7 +302,7 @@ BACKUP_DIR=/srv/backups/tocsin BACKUP_RETENTION_DAYS=30 scripts/backup.sh
 | `BACKUP_DIR`                    | `<repo>/backups`    | Target directory (created with mode 700).          |
 | `BACKUP_RETENTION_DAYS`         | `14`                | Delete older dumps after a success; `0` keeps all. |
 | `DB_SERVICE`                    | `db`                | Compose service running PostgreSQL.                |
-| `POSTGRES_USER` / `POSTGRES_DB` | `tocsin` / `tocsin` | Database credentials inside the container.         |
+| `POSTGRES_USER` / `POSTGRES_DB` | from the container  | Database role and name; read from `db` if unset.   |
 
 Exit codes: `0` success, `1` usage or configuration error, `2` database service not running,
 `3` `pg_dump` failed, `4` the dump could not be read back. A failed run leaves no partial file.
@@ -301,8 +328,9 @@ runs the `migrate` service, which brings an older dump up to the current schema,
 and `worker` again. If a step fails, `web` and `worker` stay stopped and the script exits non-zero
 (`3` invalid dump, `4` restore failed, `5` migration or restart failed).
 
-`docker compose down -v` deletes the `pgdata` volume. Never run it on a live install without a
-fresh backup.
+The database files live in `DATA_DIR/postgres` (default `./data/postgres`). `docker compose down`,
+even with `-v`, leaves them in place; deleting that folder deletes the database. Copying the folder
+is only a valid backup while `db` is stopped: prefer `scripts/backup.sh` on a running install.
 
 ## LDAP
 
@@ -353,6 +381,8 @@ docker compose exec db psql -U tocsin -d tocsin -c \
   "select name, state, count(*) from pgboss.job group by 1, 2 order by 1, 2"
 ```
 
+Here and below, replace `-U tocsin -d tocsin` if you changed `POSTGRES_USER` or `POSTGRES_DB`.
+
 Run exactly one worker. Several workers would split the source rate limits and race on cursors.
 
 ### Sign-in fails or loops back to the login page
@@ -394,7 +424,7 @@ reset (up to 2 minutes) and otherwise reschedules the job. Set the token.
 
 ### Disk space
 
-The CVE List V5 baseline and OSV dumps are extracted under `/tmp` in the `worker-tmp` volume.
+The CVE List V5 baseline and OSV dumps are extracted under `/tmp`, that is `DATA_DIR/worker-tmp`.
 Make sure about 2 GB are free. Check database size with:
 
 ```bash

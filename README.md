@@ -90,7 +90,7 @@ npm run dev:worker   # background jobs
 
 ```bash
 cp .env.example .env   # set POSTGRES_PASSWORD, BETTER_AUTH_SECRET, BETTER_AUTH_URL, ADMIN_*, API keys
-docker compose up -d   # db, migrate, web (127.0.0.1:3000), worker
+docker compose up -d   # db, migrate, web (127.0.0.1:3000, WEB_PORT), worker
 ```
 
 Put a TLS reverse proxy in front of `web`. [docs/deployment.md](docs/deployment.md) covers every environment variable, API keys, reverse proxy (Caddy, nginx) and client IP, first-run backfills, upgrades, backups (`scripts/backup.sh`, `scripts/restore.sh`), LDAP and troubleshooting.
