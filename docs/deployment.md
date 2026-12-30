@@ -185,6 +185,10 @@ The app must be served over HTTPS at exactly `BETTER_AUTH_URL`. The proxy must p
 `Host` header (Server Actions compare it with the browser's `Origin`) and set the client IP
 header described below.
 
+The app sends its own `Content-Security-Policy`, with a new script nonce on every page. Do not add
+one in the proxy: browsers enforce every policy they receive, and a second one without the nonce
+blocks the app's scripts.
+
 ### Caddy
 
 ```caddyfile
