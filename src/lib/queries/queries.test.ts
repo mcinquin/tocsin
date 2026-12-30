@@ -20,6 +20,7 @@ import {
 } from "@/lib/db/schema";
 import { createTestDb } from "@/lib/test/pglite";
 import {
+  catalogueUrgent,
   getDailyPublications,
   getDashboardStats,
   getFocusItems,
@@ -321,6 +322,16 @@ describe("queries", () => {
         kevOverdue: 0,
         kevTotal: 1,
       });
+    });
+
+    it("counts catalogue P1/P2 through the vulns_urgent_idx partial index", async () => {
+      // A tiny table always favours a sequential scan: forbid it to see whether the index applies,
+      // i.e. whether the query predicate still implies the index predicate.
+      const plan = await db.transaction(async (tx) => {
+        await tx.execute(sql`set local enable_seqscan = off`);
+        return tx.execute(sql`explain select count(*) from ${vulnerabilities} where ${catalogueUrgent}`);
+      });
+      expect(JSON.stringify(plan.rows)).toContain("vulns_urgent_idx");
     });
 
     it("builds the daily series and the focus tabs", async () => {

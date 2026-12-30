@@ -72,6 +72,14 @@ function openForUser(db: DbExecutor, userId: string): SQL {
   )`;
 }
 
+/**
+ * Catalogue-wide P1/P2 rows. Malicious packages are all P1 by design (over 100k of them): they
+ * only matter once matched, so the catalogue counter leaves them out. `vulns_urgent_idx` is a
+ * partial index on this exact predicate (literals, not parameters, so the planner can match it):
+ * without it the count reads the whole table, as 9 rows in 10 at P1/P2 are malware.
+ */
+export const catalogueUrgent: SQL = sql`${notRejected} and ${vulnerabilities.priority} in (1, 2) and ${vulnerabilities.kind} <> 'malware'`;
+
 /** Headline counters of the dashboard. */
 export async function getDashboardStats(db: DbExecutor, userId: string, scope: DashboardScope, now = new Date()) {
   const scoped = scopeCondition(db, userId, scope);
@@ -116,9 +124,8 @@ export async function getDashboardStats(db: DbExecutor, userId: string, scope: D
         p2: sql<number>`count(*) filter (where ${vulnerabilities.priority} = 2)::int`,
       })
       .from(vulnerabilities)
-      // Malicious packages are all P1 by design (130k of them): they only matter once matched, so the
-      // catalogue-wide counter leaves them out; "mine" keeps them (a matched one is urgent).
-      .where(and(notRejected, inArray(vulnerabilities.priority, [1, 2]), open ?? ne(vulnerabilities.kind, "malware"))),
+      // "Mine" keeps malicious packages: a matched one is urgent.
+      .where(open ? and(notRejected, inArray(vulnerabilities.priority, [1, 2]), open) : catalogueUrgent),
     db
       .select({
         added30d: sql<number>`count(*) filter (where ${vulnerabilities.kevAddedAt} >= ${kevSince}::date)::int`,

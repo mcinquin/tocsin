@@ -131,6 +131,12 @@ export const vulnerabilities = pgTable(
     index("vulns_kev_idx")
       .on(t.kevAddedAt)
       .where(sql`${t.isKev}`),
+    // Dashboard catalogue P1/P2 counter: same predicate as `catalogueUrgent` (queries/dashboard.ts).
+    index("vulns_urgent_idx")
+      .on(t.priority)
+      .where(
+        sql`${t.rejected} = false and ${t.withdrawnAt} is null and ${t.priority} in (1, 2) and ${t.kind} <> 'malware'`,
+      ),
     index("vulns_kind_idx").on(t.kind),
     index("vulns_search_idx").using("gin", t.search),
     index("vulns_vendors_idx").using("gin", t.vendors),
