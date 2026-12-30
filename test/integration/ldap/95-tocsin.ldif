@@ -1,0 +1,123 @@
+# Integration-test directory for tocsin (loaded by osixia/openldap at bootstrap via slapadd).
+# ou=users / ou=groups / ou=services are created by the image (OPENLDAP_BOOTSTRAP_DATA_TREE=true).
+# Values containing special characters are base64-encoded (`::`); clear values are in comments.
+# slapadd bypasses overlays, so memberOf is written explicitly to match the groupOfNames members.
+
+dn: ou=france,ou=users,dc=example,dc=org
+objectClass: organizationalUnit
+ou: france
+
+dn: ou=paris,ou=france,ou=users,dc=example,dc=org
+objectClass: organizationalUnit
+ou: paris
+
+# Plain user: groupOfNames (devs, sec) and posixGroup (ops, via memberUid).
+dn: uid=alice,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: alice
+cn: Alice Martin
+sn: Martin
+displayName: Alice Martin
+mail: alice@example.org
+userPassword: alice-password
+memberOf: cn=devs,ou=groups,dc=example,dc=org
+memberOf: cn=sec,ou=groups,dc=example,dc=org
+
+# Nested OU, groupOfUniqueNames membership only (no memberOf: the overlay only tracks groupOfNames).
+dn: uid=jdupont,ou=paris,ou=france,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: jdupont
+cn: Jean Dupont
+sn: Dupont
+mail: Jean.Dupont@Example.org
+userPassword: jdupont-password
+
+# Special characters. DN: cn=Zoë O'Brien\, Jr.,ou=users,dc=example,dc=org
+# uid: zoë(ops)*\admin   password: Pa$$ w0rd(é)*\"'#
+dn:: Y249Wm/DqyBPJ0JyaWVuXCwgSnIuLG91PXVzZXJzLGRjPWV4YW1wbGUsZGM9b3Jn
+objectClass: inetOrgPerson
+cn:: Wm/DqyBPJ0JyaWVuLCBKci4=
+sn: O'Brien
+uid:: em/DqyhvcHMpKlxhZG1pbg==
+mail: zoe@example.org
+userPassword:: UGEkJCB3MHJkKMOpKSpcIicj
+memberOf: cn=devs,ou=groups,dc=example,dc=org
+
+# Administratively locked by the password policy (ppolicy overlay).
+dn: uid=locked,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: locked
+cn: Locked User
+sn: User
+mail: locked@example.org
+userPassword: locked-password
+pwdAccountLockedTime: 000001010000Z
+memberOf: cn=devs,ou=groups,dc=example,dc=org
+
+# No mail attribute: tocsin falls back to <uid>@ldap.invalid.
+dn: uid=nomail,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: nomail
+cn: No Mail
+sn: Mail
+userPassword: nomail-password
+memberOf: cn=devs,ou=groups,dc=example,dc=org
+
+# Valid credentials but no group at all.
+dn: uid=bob,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: bob
+cn: Bob Nogroup
+sn: Nogroup
+mail: bob@example.org
+userPassword: bob-password
+
+# Two entries sharing an e-mail: logging in with that e-mail is ambiguous and must be refused.
+dn: uid=twin1,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: twin1
+cn: Twin One
+sn: One
+mail: twin@example.org
+userPassword: twin-password
+memberOf: cn=devs,ou=groups,dc=example,dc=org
+memberOf: cn=sec,ou=groups,dc=example,dc=org
+
+dn: uid=twin2,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+uid: twin2
+cn: Twin Two
+sn: Two
+mail: twin@example.org
+userPassword: twin-password
+memberOf: cn=devs,ou=groups,dc=example,dc=org
+
+dn: cn=devs,ou=groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: devs
+member: uid=alice,ou=users,dc=example,dc=org
+member:: Y249Wm/DqyBPJ0JyaWVuXCwgSnIuLG91PXVzZXJzLGRjPWV4YW1wbGUsZGM9b3Jn
+member: uid=locked,ou=users,dc=example,dc=org
+member: uid=nomail,ou=users,dc=example,dc=org
+member: uid=twin1,ou=users,dc=example,dc=org
+member: uid=twin2,ou=users,dc=example,dc=org
+
+dn: cn=sec,ou=groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: sec
+member: uid=alice,ou=users,dc=example,dc=org
+member: uid=twin1,ou=users,dc=example,dc=org
+
+# cn: R&D (Paris)
+dn:: Y249UiZEIChQYXJpcyksb3U9Z3JvdXBzLGRjPWV4YW1wbGUsZGM9b3Jn
+objectClass: groupOfUniqueNames
+cn:: UiZEIChQYXJpcyk=
+uniqueMember: uid=jdupont,ou=paris,ou=france,ou=users,dc=example,dc=org
+
+# rfc2307bis: posixGroup is auxiliary, organizationalRole provides the structural class.
+dn: cn=ops,ou=groups,dc=example,dc=org
+objectClass: organizationalRole
+objectClass: posixGroup
+cn: ops
+gidNumber: 5000
+memberUid: alice

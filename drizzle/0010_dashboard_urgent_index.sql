@@ -1,0 +1,1 @@
+CREATE INDEX "vulns_urgent_idx" ON "vulnerabilities" USING btree ("priority") WHERE "vulnerabilities"."rejected" = false and "vulnerabilities"."withdrawn_at" is null and "vulnerabilities"."priority" in (1, 2) and "vulnerabilities"."kind" <> 'malware';
